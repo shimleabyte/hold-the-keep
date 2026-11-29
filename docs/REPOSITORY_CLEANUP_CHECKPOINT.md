@@ -1311,3 +1311,24 @@ All six PRs remain open and draft. No PR was merged or closed.
 - This CI result is for the main SHA before this checkpoint-only documentation commit. Do not claim exact-head CI for the new documentation commit until its own run succeeds.
 
 **A–D remain incomplete.** The 43 branches remain intact because the connected GitHub API has no delete operation; browser authentication is pending. The diverged inventory is still not fully dispositioned. #212 lacks desktop acceptance; #213 and #210 remain gated; #214 and Android PRs remain parked. Main protection is not enabled. Stage E remains locked.
+
+
+### GitHub connector resumed — 2026-11-29
+
+**Authenticated connector identity:** `shimleabyte` (GitHub login lookup succeeded).
+
+**Fresh live state:**
+- `refs/heads/main` is `8e04565504869ba859819cbf9c8c6513fa072734`.
+- Comparing prior audited main `02263b146bd2ef644dc0feec67ab6c53c9182ad6` to this SHA returns exactly one commit ahead, zero behind, and only `docs/REPOSITORY_CLEANUP_CHECKPOINT.md` modified. The 43 candidate tips therefore remain ancestors of current main; no production code changed in the intervening commit.
+- Branch inventory refreshed: 170 branches (100 on page 1, 70 on page 2). Main reports `protected=false`.
+- Six open PRs remain: #214, #213, #212, #210, #152 and #150. Their heads match the previously recorded PR inventory; all remain draft.
+- Exact-main Godot 4.7 CI run [#46212146897](https://github.com/shimleabyte/hold-the-keep/actions/runs/46212146897) completed successfully on `8e04565504869ba859819cbf9c8c6513fa072734`.
+- `worklist.md` continues to point to this authoritative checkpoint.
+
+**Capability check after GitHub authentication:**
+- The available GitHub tool catalogue contains no branch-delete/delete-ref operation. It exposes branch creation and ref updates only; neither is a valid substitute for deletion. No branch was deleted or modified.
+- The available tool catalogue contains no branch-protection/ruleset write operation. Rulesets GET returns an empty array; branch-protection GET returns HTTP 403 `Resource not accessible by integration`. Repository metadata reports admin permission, but the integration still cannot perform the required administrative write. Main remains unprotected.
+- Connector authentication is now working as `shimleabyte`; this does not remove the missing-operation and endpoint-permission limitations above.
+- External deployment, webhook and other consumer references remain outside exhaustive visibility.
+
+**A–D remain incomplete.** The 43 behind-only candidates remain intact; the diverged-branch inventory is not fully dispositioned; all six PRs remain open with their documented gates; main protection is not enabled. Stage E remains locked.
