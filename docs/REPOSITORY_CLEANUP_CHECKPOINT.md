@@ -1,9 +1,9 @@
 # Repository Cleanup Checkpoint
 
-**Checkpoint date:** 2026-11-25  
+**Checkpoint date:** 2026-11-29  
 **Default branch:** `main`  
-**Audit comparison main SHA:** `6025fabec7be8551e8a689cc0c4b2399f6049b59` (subsequent main commits recorded in the 2026-11-25 append are documentation-only)  
-**Previous main commit date:** 2026-11-23 01:21:46 UTC  
+**Audit comparison main SHA:** `02263b146bd2ef644dc0feec67ab6c53c9182ad6` (live main ref verified 2026-11-29 before this documentation append)  
+**Latest main verification:** 2026-11-29; exact-main Godot 4.7 CI run #46092280982 passed before this documentation append.  
 **Engine target:** Godot 4.7 only  
 **Release priority:** Desktop first; Android remains deferred.
 
@@ -1227,3 +1227,87 @@ Decision: **hold; do not merge** until #212's normal-speed acceptance is met, th
 #214 remains draft pending actual Acer Aspire One A0756 measurements. #150 and #152 remain parked because Android is deferred.
 
 **Main/CI note:** main immediately before this PR-review append was `c0e0d41b7b59ac3de5e4e8a0c32b9df14004a796`. The exact-SHA Actions query returned zero runs at the time of the check; the preceding documentation-only baseline `89a2d04e3b27bd3c9082cc35a1a72ab79352715d` has successful Godot CI run #45924913426. Do not claim CI passed on `c0e0d41` or the new checkpoint commit without a matching successful run.
+
+
+### Autonomous cleanup pass — 2026-11-29
+
+**Live repository snapshot before this documentation update**
+- Default branch: main, exact SHA 02263b146bd2ef644dc0feec67ab6c53c9182ad6.
+- Branch inventory: 170 branches (100 on page 1, 70 on page 2). All 43 names in the recorded behind-only candidate list are still present.
+- The previous per-candidate audit verified all 43 tips contained in main at 89a2d04e3b27bd3c9082cc35a1a72ab79352715d. A fresh comparison from that SHA to current main returns 2 commits ahead, 0 behind, and only docs/REPOSITORY_CLEANUP_CHECKPOINT.md changed. Thus all 43 tips remain ancestors of current main.
+- Six open PRs remain: #214, #213, #212, #210, #152 and #150. None uses one of the 43 behind-only candidates as its head.
+- Actions queries for queued and in-progress runs both return zero.
+- Exact duplicate-tip scan still finds only the two recorded groups: the phase-09.3 reload pair at c8719082f95d362e62b8a04f5c3d9ca2959da2c4 and the frontier rendered-repeatability pair at 65f852d6d923066ad38d2eb360e7299b949f20ff.
+- External deployments, webhooks and other consumer references remain outside exhaustive visibility.
+
+#### A — behind-only candidates
+
+All 43 recorded candidate names remain present and contained in current main by the verified ancestry chain above. No candidate is an open PR head, and there are no queued or in-progress Actions runs at this snapshot.
+
+No branch was deleted or modified. The GitHub tool catalogue still exposes create_branch and update_ref but no genuine branch-delete or delete-ref operation. update_ref was not used to imitate deletion. A GitHub browser sign-in handoff has been initiated in this chat to test a genuine UI path; it is not yet authenticated or available for execution. Until that connection is saved, the branch-delete blocker remains.
+
+#### B — diverged-branch audit, performance batch of eight
+
+All eight branches were compared against current main SHA 02263b146bd2ef644dc0feec67ab6c53c9182ad6. Branch-qualified PR searches returned no PR for these heads. None is one of the six open PR heads. Their tips are distinct from one another and from the two known duplicate-tip groups.
+
+| Branch | Ahead / behind | Changed paths | Disposition |
+|---|---:|---:|---|
+| perf/flowfield-time-budget-mainline | 5 / 251 | 6 | superseded |
+| perf/p1-skip-road-pathfield-rebuilds | 3 / 300 | 3 | superseded |
+| perf/p1-specialist-interceptor-scans | 8 / 312 | 5 | superseded |
+| perf/p1-village-job-assignment-counters | 3 / 299 | 3 | superseded |
+| perf/p2-bounded-wildlife-selection | 3 / 300 | 2 | superseded |
+| perf/priority-performance-pass | 14 / 295 | 11 | superseded |
+| perf/territory-region-count-cache-mainline | 3 / 251 | 7 | superseded |
+| perf/territory-region-index-mainline | 1 / 250 | 3 | retain |
+
+Evidence:
+- flowfield-time-budget: current main has the 2,500-microsecond elapsed-time rebuild budget and the same construction-test budget assertion. Main's road/FlowField readiness test and performance probe are later versions of the branch's test/probe changes. The FlowField function differs only in comment wording around the elapsed-time guard.
+- p1-skip-road-pathfield-rebuilds: current main skips road-only invalidation in both FlowField and NavGrid. The current frontier-world regression explicitly verifies that road placement/removal invalidates supply connectivity without rebuilding pathfinding.
+- p1-specialist-interceptor-scans: current main contains the 120-millisecond Saboteur interceptor and Siege Engine disruptor scan timers, squared-distance checks, cached defender validation, and the stress-test cadence assertions. The current performance probe is a later version.
+- p1-village-job-assignment-counters: current main uses one-pass local job counts, coalesced assignment scheduling and an assignment-pass counter. Current villagers_economy tests retain the quota/reassignment assertions from the branch.
+- p2-bounded-wildlife-selection: current main contains the same bounded candidate heap helpers byte-for-byte, while increasing the target wildlife cap from 112 to 240. The current frontier-world test compares the bounded selector against an all-candidate reference signature.
+- priority-performance-pass: this 14-commit aggregate overlaps the specialist-scan, road-invalidation, job-counter and bounded-wildlife branches. Pairwise comparisons show distinct histories, not an exact duplicate. Its functional code/test features are represented in later current-main implementations across all 11 changed paths; the branch adds no identified unique feature requiring extraction.
+- territory-region-count-cache: current main now calculates and updates world.region_land_counts and aggregates ownership over claimed cells in Territory. This is a later implementation of the branch's regional land-count cache; current territory/frontier tests verify counts against independent map scans.
+- territory-region-index: retain. Its per-region cell arrays, cell-to-region index and buildable_cells_changed signal are not present in current main. Main caches region counts but still scans the map when applying conquered-region ownership. This branch has a potentially distinct optimization and needs complete source review plus exact-head Godot 4.7 validation before any integration.
+
+Pairwise checks:
+- flowfield-time-budget versus road-pathfield branch: 3 commits ahead / 54 behind, three changed paths; distinct changes, both superseded by main.
+- territory-region-count-cache versus territory-region-index: 2 commits ahead / 3 behind, four changed paths; distinct implementations, not patch-equivalent.
+- priority-performance-pass versus specialist-interceptor branch: 31 commits ahead / 8 behind with 18 changed paths.
+- priority-performance-pass versus village-job-counter branch: 18 commits ahead / 3 behind with 14 changed paths.
+
+No branch was integrated, deleted or modified. No Godot 4.7 validation was run on retained branches; do not infer validation from current-main tests.
+
+#### C — six open PRs refreshed
+
+All six PRs remain open and draft. No PR was merged or closed.
+
+| PR | Head SHA | Changed files | Reviews | Exact-head checks | Mergeability | Decision |
+|---|---|---:|---|---:|---|---|
+| #212 | 6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c | 14 | 1 COMMENTED; no approval | 74/74 success | true | hold for normal-speed desktop combat acceptance |
+| #213 | c336f7923e9b522898bd778f311c0382bf68d4d2 | 12 | 3 COMMENTED; no approval | 72/72 success | true | reconcile shared damage path after #212 acceptance |
+| #210 | c1c87dbb6b01dcfb9e3d7aae5c19d70db5ccd541 | 4 | 1 COMMENTED; no approval | 71/71 success | true | hold for live multi-frame civilian work-cycle evidence |
+| #214 | 23f53abd0698e0ce482def8d9b8ce9c8e1913a8f | 1 | no approval | parked | true | keep draft; no actual Acer Aspire One A0756 measurements attached |
+| #150 | 1d2e29063881f6060f08e3ca3e98202196e55531 | 1 | no approval | parked | true | keep draft; Android deferred |
+| #152 | a405e8f92f1d9df5ebbea0b18a582ab4a073be15 | 11 | no approval | parked | false | keep draft; Android deferred |
+
+#212's mergeable flag is true, but the PR remains draft with only a COMMENTED review. Its normal-speed melee sweep, shield cue and directional fracture acceptance is still missing.
+
+#213's latest reviewer note says the improved frame-6 building-debris capture resolves the earlier debris-visibility concern. It still overlaps #212 in six production/test files; source-aware damage must be applied once, derive direction once, and preserve both fracture and debris assertions.
+
+#210's exact-head checks are green, but the current capture holds a fixed manual progress value rather than demonstrating a live multi-frame work cycle. Hunter and Healer still need rendered evidence.
+
+#214 has no issue comments or attached physical measurements. #150 and #152 remain parked because Android is deferred. No merge or closure is authorized.
+
+#### D — protection, pointer and exact-main CI
+
+- Current main branch listing reports protected=false.
+- Rulesets GET returns an empty array.
+- Branch-protection GET returns HTTP 403, Resource not accessible by integration.
+- The connected GitHub tool catalogue exposes no branch-protection/ruleset write operation. Repository metadata reports admin permission, but the integration cannot access the required protection endpoint.
+- worklist.md still points to docs/REPOSITORY_CLEANUP_CHECKPOINT.md; no pointer change is required.
+- Exact-main Godot CI run #46092280982 completed successfully on SHA 02263b146bd2ef644dc0feec67ab6c53c9182ad6. Link: https://github.com/shimleabyte/hold-the-keep/actions/runs/46092280982.
+- This CI result is for the main SHA before this checkpoint-only documentation commit. Do not claim exact-head CI for the new documentation commit until its own run succeeds.
+
+**A–D remain incomplete.** The 43 branches remain intact because the connected GitHub API has no delete operation; browser authentication is pending. The diverged inventory is still not fully dispositioned. #212 lacks desktop acceptance; #213 and #210 remain gated; #214 and Android PRs remain parked. Main protection is not enabled. Stage E remains locked.
