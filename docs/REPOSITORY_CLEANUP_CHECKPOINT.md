@@ -1427,3 +1427,67 @@ No branch was integrated, deleted or modified in this batch. Continue the remain
 - Live branch inventory still reports `main.protected = false`. The latest recorded rulesets read was empty; branch-protection read returned HTTP 403 `Resource not accessible by integration`. The connected tool catalogue still has no branch-protection/ruleset write operation.
 - `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
 - **A–D remain incomplete.** A is blocked on genuine branch deletion and exhaustive external-reference visibility; B still has undispositioned diverged branches; C has unresolved PR gates; D remains unprotected. Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-01
+
+**Verified live snapshot before this checkpoint append**
+- Exact main SHA: `468e110537648ac76a719c21fdd151a79bfef0ca`.
+- Exact-main Godot CI run [#46336898455](https://github.com/shimleabyte/hold-the-keep/actions/runs/46336898455) completed successfully on that SHA.
+- Branch inventory refreshed: 170 refs (100 + 70). The only two exact duplicate-tip groups are unchanged: `feat/phase-09.3-late-act-reload-hardening` / `feat/phase-09.3-reload-acceptance` at `c8719082f95d362e62b8a04f5c3d9ca2959da2c4`, and `work/dev-h-frontier-rendered-repeatability` / `work/dev-h-frontier-rendered-repeatability-final` at `65f852d6d923066ad38d2eb360e7299b949f20ff`.
+- Six open PRs remain #214, #213, #212, #210, #152 and #150. Their head SHAs remain unchanged from the preceding inventory.
+- The preceding main `0e1af8fd7ac5935702f61d4e473faebf77a8bd3e` compares to this main as 1 commit ahead / 0 behind, with only this checkpoint file modified. No production code changed between those snapshots.
+- `worklist.md` still points to this checkpoint.
+
+#### A — all 43 recorded behind-only candidates reconciled to current main
+
+- All 43 recorded branch refs are still present, and all 43 current tip SHAs exactly match the tips in the prior candidate table above; no candidate tip drifted.
+- Each candidate was individually verified as contained in the preceding main snapshot on 2026-11-30. Because the only intervening commit is this checkpoint file, all 43 tips remain ancestors of current main `468e110537648ac76a719c21fdd151a79bfef0ca`.
+- None of the 43 is an open PR head. Repository-wide Actions queries for `queued`, `in_progress`, `waiting`, `requested` and `pending` each returned zero.
+- The deployments API is not exposed by the connected GitHub fetch integration (HTTP 400, URL not in the allowed endpoint set). External deployment, webhook and consumer references therefore cannot be exhaustively ruled out.
+- No branch was deleted or modified. The connected GitHub tool catalogue still exposes no genuine branch-delete/delete-ref operation; `update_ref` is not deletion and was not used. A separate GitHub browser sign-in handoff has been displayed to test the real UI path; no browser action or deletion has occurred before that session is connected.
+
+**A disposition:** all 43 are confirmed contained and have no open-PR-head or active-workflow reference visible through the connection. Retain them until a genuine deletion path is available and remaining live-reference checks can be completed.
+
+#### B — bounded diverged-branch batch: six superseded branches
+
+All comparisons below use exact main `468e110537648ac76a719c21fdd151a79bfef0ca`. The branch-qualified PR history and replacement merge ancestry were checked. No exact patch-equivalence claim is made where histories diverge; those cases are classified from the recorded closure rationale and the verified merged replacement.
+
+| Branch | Tip | Ahead / behind | Changed paths | PR history | Disposition |
+|---|---|---:|---:|---|---|
+| `feat/army-command-rival-civilization` | `7ccbc16b4cf4ff92d29bc6b1f3bd2eb78cb55c0e` | 55 / 231 | 26 | #173 closed unmerged; explicitly superseded by #175 | **superseded** |
+| `feat/kingdom-expansion-foundation` | `ffee0be84d425847a6f93e624a9946e540558594` | 5 / 983 | 5 | #7 merged | **superseded** |
+| `feat/rival-civilization-expanded-worlds` | `634b66bec4ba9663ddc4d4788e6c048a43fa9cbc` | 29 / 214 | 26 | #174 closed unmerged; explicitly superseded by #175 | **superseded** |
+| `feat/rts-command-foundation` | `e8415215eb2ce49ab5005c72d48b45a91e6c0662` | 45 / 251 | 21 | #169 closed unmerged; product-contract conflict recorded | **superseded** |
+| `feat/protagonist-locomotion-pass` | `1f93321f24a53164e0e74940112457c22f771b98` | 8 / 49 | 5 | #206 closed unmerged; explicitly superseded by #207 | **superseded** |
+| `feat/title-screen-mode-select` | `d90db374579da2d0e235940e34a865c17b5878af` | 11 / 398 | 6 | #111/#112 merged on this exact head | **superseded** |
+
+Evidence:
+- **Army command / rival civilization (#173):** its issue closure comment explicitly names PR #175 as the replacement. #175 merged head `c54227698787958a27ced51dd1998dee2fbec5ec`; merge commit `fb3b16774c04b2d1c051db3c955f60cf26c19165` is an ancestor of current main. The #173 head and #175 head are not patch-equivalent: their comparison is diverged (102 ahead / 55 behind, 56 changed paths). This is a documented supersession, not a duplicate-patch claim.
+- **Kingdom expansion (#7):** the current branch tip is an ancestor of merged PR #7's head `a8da92a08be7f3addf2d9e5324d2c85893f0ea26` (0 ahead / 5 behind). PR #7 merge commit `2d7d45fae39e5a1f1c2db7c703a87066fe2d874a` is an ancestor of current main. Its five remaining branch-only commits are therefore included in the merged PR history.
+- **Rival expanded worlds (#174):** the current branch tip is an ancestor of merged PR #175's head (56 commits ahead / 0 behind). PR #174's closure comment explicitly says it was superseded by #175; #175's merge commit is in current main.
+- **RTS command foundation (#169):** the closure comment explicitly rejects removing direct player control and allowing civilian command selection, because the accepted contract keeps direct player control and limits army commands to soldiers/archers. The branch's `scripts/systems/rts_command.gd` and `docs/RTS_PIVOT.md` are absent from current main. Its comparison with #175's merged head is divergent (122 ahead / 45 behind, 61 changed paths); it is intentionally rejected by product contract, not patch-equivalent to the accepted army-command implementation.
+- **Protagonist locomotion (#206):** the closure comment says PR #207 carries forward the useful atlas-ownership and deterministic playblast pieces while replacing the weaker treatment with authored torso/cape/leg motion. #206 and #207 heads are divergent (18 ahead / 8 behind, five changed paths); #207 merge commit `9137b68ca12806a833540d856f8df2c06b77b05d` is an ancestor of current main.
+- **Title screen (#111/#112):** both PRs merged from the exact branch head `d90db374579da2d0e235940e34a865c17b5878af`; #112 merge commit `3ff5f97daf8d036d8cdd8e159673502f6370604d` is an ancestor of current main.
+- The full 170-branch tip scan found no additional duplicate-tip groups beyond the two exact pairs listed in the live snapshot above.
+
+No branch was integrated, deleted or modified in this batch. The six dispositions are historical supersession classifications; their refs remain intact pending the genuine deletion capability and final live-reference checks.
+
+#### C — PR #212 refreshed first; acceptance still blocks merge
+
+- PR #212 remains open/draft at exact head `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`, base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`.
+- Current-main comparison: 27 commits ahead / 31 behind, 14 changed files. REST reports `mergeable=true`, `mergeable_state=clean`.
+- Exact-head check-runs endpoint: 74/74 completed successfully, zero failures.
+- One review remains COMMENTED (#5969321353); there is no approval and no issue-comment follow-up. The reviewer still requires normal-speed 1280×720 desktop evidence or revised visual contrast/placement: the melee sweep is difficult to distinguish among actors, the shield cue is too small, and the Keep fracture mark is obscured by the red hit flash.
+- **Decision: hold; do not merge.** Green automated checks and CI screenshots do not satisfy the outstanding normal-speed gameplay readability gate.
+- The other five open PRs retain their existing documented order/gates: reconcile #213 after #212 acceptance; #210 after the shared villager/combat path is understood; keep #214 draft pending actual Acer Aspire One A0756 measurements; keep #150/#152 parked because Android is deferred. No PR was merged or closed in this pass.
+
+#### D — baseline and capability status
+
+- Main branch listing reports `protected=false`; the branch protection object reports `enabled=false`. Rulesets GET returns `[]`; branch-protection GET returns HTTP 403, `Resource not accessible by integration`.
+- The connected GitHub tool catalogue exposes no branch-delete/delete-ref operation and no branch-protection/ruleset write operation. No protection was enabled and no ref was moved.
+- The browser UI route is pending the GitHub sign-in handoff displayed in this conversation. Until that is saved, no browser UI deletion or protection change can be attempted.
+- `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+- Exact-main Godot 4.7 CI [#46336898455](https://github.com/shimleabyte/hold-the-keep/actions/runs/46336898455) passed on pre-append SHA `468e110537648ac76a719c21fdd151a79bfef0ca`. This documentation update creates a new main SHA; do not claim that the new SHA has passed until its own run is verified.
+
+**A–D remain incomplete.** A is blocked on a genuine delete path and exhaustive live-reference visibility; B still has undispositioned branches; C still has unresolved acceptance gates; D remains unprotected. Stage E remains locked.
