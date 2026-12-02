@@ -1347,53 +1347,53 @@ All six PRs remain open and draft. No PR was merged or closed.
 
 #### A — all 43 behind-only candidates revalidated against main
 
-All 43 branch refs exist and their tips are ancestors of the snapshot main SHA. This establishes containment, not permission to delete while the required branch-delete operation is absent.
+Against exact current main `f238c22c92aecd6d8cdd8ee0fd36397588958904`, all 43 live branch tips still match their recorded SHAs. Each of the 43 fresh compare calls returned `ahead_by = 0` and no changed files; the `Behind` column below is refreshed to this exact main SHA. This establishes containment, not permission to delete while the required branch-delete operation is absent.
 
 | Branch | Tip SHA | Ahead | Behind |
 |---|---|---:|---:|
-| `art/faction-equipment-silhouette-pass` | `cf4d6933bb79bdafdf4a6788ddc95b8bd6ed25d1` | 0 | 48 |
-| `combat/player-skills-enemy-ai` | `ec2a41bd450c58cec2d75b7e3c00f7f02e6717e0` | 0 | 1121 |
-| `docs/update-phase-11-integration-status` | `d5c2fe32d5604a9e5c79dccf5257c4150f6f70fe` | 0 | 198 |
-| `feat/blacksmith-forge` | `e74a90a8df059a37927251c6c3c1ae32bb4ddb18` | 0 | 518 |
-| `feat/character-animation-pass` | `4b5699018593dc61a1ebf46f8d34ae65535d04db` | 0 | 1029 |
-| `feat/frontier-world-generation-mainline` | `ba33b833139fde02be641183755be9aa509cb63e` | 0 | 935 |
-| `feat/healer-infirmary` | `7dc6ebf32ed7a8162ddcef5e82019d151643c3db` | 0 | 535 |
-| `feat/hunter-hunting-lodge` | `5ee139f0d4e44d268b1e0667b9d43bcd9ee3f557` | 0 | 668 |
-| `feat/multi-stronghold-campaign` | `aa52e91a72412a65aa99b8e75914af1cee678d45` | 0 | 928 |
-| `feat/phase-05-resource-worksites` | `8590955dc13b1de62a0480970df6cc4d9b13ab0d` | 0 | 901 |
-| `feat/phase-06-factions-territorial-ai-rebased` | `38f6d19dcad0fdb91b206924a75f746f3eccf138` | 0 | 869 |
-| `feat/phase-06-shieldbearer-brace` | `639996f9bfa1ae939891bc44afd5266148a9ef07` | 0 | 816 |
-| `feat/phase-06.4-faction-raids` | `323fe74969a6c202cf84a0117de62369e19620f9` | 0 | 762 |
-| `feat/phase-06.5-faction-warfare-stress` | `a1bf45b85498acb1b74b3857d7753d25fb6fc3a0` | 0 | 750 |
-| `feat/phase-07-conquest-objectives-mainline` | `131e116a3330e0e01af26298ff8529157e335391` | 0 | 866 |
-| `feat/phase-09-balance-performance-release-mainline` | `cb7d07a31d3a78b06f46b584bfd9b5d2019683e7` | 0 | 863 |
-| `feat/phase-10-adaptive-viewport-mainline` | `c315002c01ace530a85948e86183d180cf560755` | 0 | 860 |
-| `feat/regional-control-roads-mainline` | `1cda66041cfd9efc81ce26efcbe2448f7d5d1b21` | 0 | 936 |
-| `feat/responsive-resolution-visual-pass` | `efa34eb0dd61d7b1b50647a96996ed9a4179b3bb` | 0 | 1040 |
-| `feat/rival-local-depots-road-delivery` | `04c76d6c8bd4a881c8139a1de6c5c798a383ed8e` | 0 | 61 |
-| `feat/scout-specialist` | `6d92bb21e5ca4dcffe8db292bfe17f84020cd6ce` | 0 | 596 |
-| `feat/strategic-map-stage-hud` | `656b049f5cb38137e5edefd8895bfc4bb6823025` | 0 | 1078 |
-| `feat/workplaces-and-specialist-jobs` | `8252ffec6289fd925819603aa98f3a2f80fce691` | 0 | 929 |
-| `fix/ci-regression-test-timeouts` | `bf92f2acbcd051cac5aae4bc28d1701de2c88d08` | 0 | 980 |
-| `fix/hud-discovered-type` | `8620a2de038bf6db5857e7f313377eae727edff7` | 0 | 1119 |
-| `fix/rival-worker-cargo-conservation` | `a9c5319f3a4249dd27fb908960094aec530cac68` | 0 | 138 |
-| `integrate/data-db-validation-mainline` | `1c3cbde5c4ea81003953ea3e88196e910c1168f9` | 0 | 488 |
-| `overhaul/territory-expansion` | `56cf47d0a5811c70b670d2fd68dce1f0ae01a3c0` | 0 | 1149 |
-| `qa/desktop-export-acceptance` | `1bf731378f95748579a0fc5c119724eb06bbbd8e` | 0 | 252 |
-| `qa/headed-mode-source-export` | `185888507a0197ef50711672948f118844daf122` | 0 | 55 |
-| `work/dev-b-faction-ai-components` | `e8a7dfa240a634947d884489e69271cfc6b8eacb` | 0 | 494 |
-| `work/dev-c-autonomous-wave-diagnostic-integrated` | `6bce640a5708aa342bdf43d80f4924f47fdcbc6e` | 0 | 385 |
-| `work/dev-c-campaign-simulation` | `cec36b62ce376c96d88f665be2295d072e696227` | 0 | 493 |
-| `work/dev-d-supply-network-decomposition` | `9615e818ace3f785e902fd44200a14736848e80c` | 0 | 475 |
-| `work/dev-e-save-validator-mainline` | `b1b8cd952c99643aa22c31ae946c0300ad5fa5e4` | 0 | 455 |
-| `work/dev-e-sequential-migration-pipeline-current-main` | `0c390ee35b9929ac8d68766decbd9e31f9998e65` | 0 | 440 |
-| `work/dev-g-hud-widget-modules` | `b834eff1cfd579561705519a318dc1a013af6c37` | 0 | 409 |
-| `work/dev-h-world-generation` | `f695f940346be2146a281b8fa83772326e8d7ffc` | 0 | 450 |
-| `work/dev-i-enemy-patrol-controller` | `3c1f50b24775de1312feef1c7c6acfd7b2c07d13` | 0 | 483 |
-| `work/dev-j-decision-events` | `84b43d311021cf2a719341189007eb82581d37ef` | 0 | 478 |
-| `work/dev-k-input-command-registry` | `28675b868552f158ff107350ad93b25f6e079ca0` | 0 | 463 |
-| `work/dev-l-archery-range-ranged-training` | `f95a89791dcffb14dd09e53fdbc47dcddc771a5a` | 0 | 422 |
-| `work/dev-l-barracks-garrison` | `4c9203c61854a683f8c5dd76eca0ea3bdc81f845` | 0 | 449 |
+| `art/faction-equipment-silhouette-pass` | `cf4d6933bb79bdafdf4a6788ddc95b8bd6ed25d1` | 0 | 50 |
+| `combat/player-skills-enemy-ai` | `ec2a41bd450c58cec2d75b7e3c00f7f02e6717e0` | 0 | 1123 |
+| `docs/update-phase-11-integration-status` | `d5c2fe32d5604a9e5c79dccf5257c4150f6f70fe` | 0 | 200 |
+| `feat/blacksmith-forge` | `e74a90a8df059a37927251c6c3c1ae32bb4ddb18` | 0 | 520 |
+| `feat/character-animation-pass` | `4b5699018593dc61a1ebf46f8d34ae65535d04db` | 0 | 1031 |
+| `feat/frontier-world-generation-mainline` | `ba33b833139fde02be641183755be9aa509cb63e` | 0 | 937 |
+| `feat/healer-infirmary` | `7dc6ebf32ed7a8162ddcef5e82019d151643c3db` | 0 | 537 |
+| `feat/hunter-hunting-lodge` | `5ee139f0d4e44d268b1e0667b9d43bcd9ee3f557` | 0 | 670 |
+| `feat/multi-stronghold-campaign` | `aa52e91a72412a65aa99b8e75914af1cee678d45` | 0 | 930 |
+| `feat/phase-05-resource-worksites` | `8590955dc13b1de62a0480970df6cc4d9b13ab0d` | 0 | 903 |
+| `feat/phase-06-factions-territorial-ai-rebased` | `38f6d19dcad0fdb91b206924a75f746f3eccf138` | 0 | 871 |
+| `feat/phase-06-shieldbearer-brace` | `639996f9bfa1ae939891bc44afd5266148a9ef07` | 0 | 818 |
+| `feat/phase-06.4-faction-raids` | `323fe74969a6c202cf84a0117de62369e19620f9` | 0 | 764 |
+| `feat/phase-06.5-faction-warfare-stress` | `a1bf45b85498acb1b74b3857d7753d25fb6fc3a0` | 0 | 752 |
+| `feat/phase-07-conquest-objectives-mainline` | `131e116a3330e0e01af26298ff8529157e335391` | 0 | 868 |
+| `feat/phase-09-balance-performance-release-mainline` | `cb7d07a31d3a78b06f46b584bfd9b5d2019683e7` | 0 | 865 |
+| `feat/phase-10-adaptive-viewport-mainline` | `c315002c01ace530a85948e86183d180cf560755` | 0 | 862 |
+| `feat/regional-control-roads-mainline` | `1cda66041cfd9efc81ce26efcbe2448f7d5d1b21` | 0 | 938 |
+| `feat/responsive-resolution-visual-pass` | `efa34eb0dd61d7b1b50647a96996ed9a4179b3bb` | 0 | 1042 |
+| `feat/rival-local-depots-road-delivery` | `04c76d6c8bd4a881c8139a1de6c5c798a383ed8e` | 0 | 63 |
+| `feat/scout-specialist` | `6d92bb21e5ca4dcffe8db292bfe17f84020cd6ce` | 0 | 598 |
+| `feat/strategic-map-stage-hud` | `656b049f5cb38137e5edefd8895bfc4bb6823025` | 0 | 1080 |
+| `feat/workplaces-and-specialist-jobs` | `8252ffec6289fd925819603aa98f3a2f80fce691` | 0 | 931 |
+| `fix/ci-regression-test-timeouts` | `bf92f2acbcd051cac5aae4bc28d1701de2c88d08` | 0 | 982 |
+| `fix/hud-discovered-type` | `8620a2de038bf6db5857e7f313377eae727edff7` | 0 | 1121 |
+| `fix/rival-worker-cargo-conservation` | `a9c5319f3a4249dd27fb908960094aec530cac68` | 0 | 140 |
+| `integrate/data-db-validation-mainline` | `1c3cbde5c4ea81003953ea3e88196e910c1168f9` | 0 | 490 |
+| `overhaul/territory-expansion` | `56cf47d0a5811c70b670d2fd68dce1f0ae01a3c0` | 0 | 1151 |
+| `qa/desktop-export-acceptance` | `1bf731378f95748579a0fc5c119724eb06bbbd8e` | 0 | 254 |
+| `qa/headed-mode-source-export` | `185888507a0197ef50711672948f118844daf122` | 0 | 57 |
+| `work/dev-b-faction-ai-components` | `e8a7dfa240a634947d884489e69271cfc6b8eacb` | 0 | 496 |
+| `work/dev-c-autonomous-wave-diagnostic-integrated` | `6bce640a5708aa342bdf43d80f4924f47fdcbc6e` | 0 | 387 |
+| `work/dev-c-campaign-simulation` | `cec36b62ce376c96d88f665be2295d072e696227` | 0 | 495 |
+| `work/dev-d-supply-network-decomposition` | `9615e818ace3f785e902fd44200a14736848e80c` | 0 | 477 |
+| `work/dev-e-save-validator-mainline` | `b1b8cd952c99643aa22c31ae946c0300ad5fa5e4` | 0 | 457 |
+| `work/dev-e-sequential-migration-pipeline-current-main` | `0c390ee35b9929ac8d68766decbd9e31f9998e65` | 0 | 442 |
+| `work/dev-g-hud-widget-modules` | `b834eff1cfd579561705519a318dc1a013af6c37` | 0 | 411 |
+| `work/dev-h-world-generation` | `f695f940346be2146a281b8fa83772326e8d7ffc` | 0 | 452 |
+| `work/dev-i-enemy-patrol-controller` | `3c1f50b24775de1312feef1c7c6acfd7b2c07d13` | 0 | 485 |
+| `work/dev-j-decision-events` | `84b43d311021cf2a719341189007eb82581d37ef` | 0 | 480 |
+| `work/dev-k-input-command-registry` | `28675b868552f158ff107350ad93b25f6e079ca0` | 0 | 465 |
+| `work/dev-l-archery-range-ranged-training` | `f95a89791dcffb14dd09e53fdbc47dcddc771a5a` | 0 | 424 |
+| `work/dev-l-barracks-garrison` | `4c9203c61854a683f8c5dd76eca0ea3bdc81f845` | 0 | 451 |
 
 **A disposition:** all 43 are fully contained, have no open PR head, and no active repository Actions run was found in the five queried active states. Retain them intact until a genuine delete operation is available. The connection cannot prove absence of every external deployment, webhook or consumer reference.
 
@@ -1491,3 +1491,69 @@ No branch was integrated, deleted or modified in this batch. The six disposition
 - Exact-main Godot 4.7 CI [#46336898455](https://github.com/shimleabyte/hold-the-keep/actions/runs/46336898455) passed on pre-append SHA `468e110537648ac76a719c21fdd151a79bfef0ca`. This documentation update creates a new main SHA; do not claim that the new SHA has passed until its own run is verified.
 
 **A–D remain incomplete.** A is blocked on a genuine delete path and exhaustive live-reference visibility; B still has undispositioned branches; C still has unresolved acceptance gates; D remains unprotected. Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-02
+
+**Live snapshot**
+- Exact main SHA before this documentation update: `f238c22c92aecd6d8cdd8ee0fd36397588958904`.
+- Live branch inventory: 170 refs (100 + 70). Six open PRs remain: #214, #213, #212, #210, #152 and #150.
+- Exact-main Godot CI [#46552417273](https://github.com/shimleabyte/hold-the-keep/actions/runs/46552417273) completed successfully on `f238c22c92aecd6d8cdd8ee0fd36397588958904`.
+- `worklist.md` still links to this authoritative checkpoint. Its displayed date label is older; the link itself is correct.
+
+#### A — all 43 behind-only candidates refreshed against current main
+
+- Refreshed the existing 43-row candidate table above. All 43 live tip SHAs exactly match the recorded tip SHAs; each current-main comparison returned zero commits ahead and zero changed files. Behind counts in the table are updated against `f238c22c92aecd6d8cdd8ee0fd36397588958904`.
+- The six open PR head branches do not include any of these 43 candidates.
+- Repository-wide Actions queries for `queued`, `in_progress`, `waiting`, `requested` and `pending` each returned `total_count = 0`.
+- Deployments cannot be exhaustively checked through the current GitHub fetch integration; webhook and external consumer references remain unenumerable.
+- The GitHub connector still exposes no genuine branch-delete/delete-ref operation. No ref was moved or deleted. A browser sign-in setup card is now pending; no browser session has been authenticated or used yet.
+- **A disposition:** retain all 43 intact until a genuine delete operation and final live-reference check are available. Containment and absence of visible open-PR/active-workflow references do not prove absence of every external consumer.
+
+#### B — bounded diverged-branch batch: six branches
+
+All current-main comparisons below use exact main `f238c22c92aecd6d8cdd8ee0fd36397588958904`. PR closure rationale and replacement merge ancestry were checked. Where histories diverge, no exact patch-equivalence claim is made.
+
+| Branch | Tip | Ahead / behind | Changed paths | PR history | Disposition |
+|---|---|---:|---:|---|---|
+| `animation/player-motion-timing` | `e63c1ecf5b70ad3b9ca37054a8b7c5bdd7c3f022` | 28 / 176 | 13 | #181 closed unmerged; source reconciliation records supersession by #184 and later mainline motion work | **superseded** |
+| `baseline/frontier-expedition-perf-8bf589d` | `2972b816b2f5ee931a6ad896fb2411b04e0420ec` | 1 / 50 | 1 | #209 closed unmerged after measurement-only baseline collection | **delete-candidate** |
+| `feat/android-armv7-touch-controls` | `530e4d5dfa40334dc88759dce3df94bb7a851f01` | 21 / 390 | 10 | #128 closed in favor of #136; #136 closed in favor of open/draft #152 | **superseded** |
+| `feat/frontier-world-generation` | `1ed63850899936ef4879daff9aa35dba4f1da8a5` | 54 / 993 | 25 | #8 and #18 closed; #18 says the implementation was transplanted through merged #10/#16 | **superseded** |
+| `qa/rival-workforce-headed-acceptance` | `116a29dec814db719ee1a3dcd9e248d47f98e74e` | 7 / 140 | 5 | #190 closed unmerged; explicitly superseded by merged #189 | **superseded** |
+| `qa/rival-workforce-rendered-acceptance` | `a3d4b42e14be4f376ec2c28ca65fd35d822083a6` | 7 / 140 | 4 | #188 closed unmerged; explicitly superseded by merged #189 | **superseded** |
+
+Evidence and patch review:
+- **`animation/player-motion-timing`:** changed paths are `.github/workflows/godot-ci.yml`, `CONTEXT.md`, `assets/sprites/player.svg`, `docs/ANIMATION_DIRECTION.md`, `docs/BRANCH_REGISTRY.md`, `docs/plans/phase-08-plan.md`, `scripts/entities/player.gd`, `scripts/entities/sprite_anim.gd`, `tests/animation_motion.gd`, `tests/player_attack_sprite_pose.gd`, `tests/role_sprite_identity.gd`, `tests/shot_animation.gd` and `worklist.md`. PR #181's closure body says seven production/workflow/pose paths match main byte-for-byte; `sprite_anim.gd` differs only in comments and obsolete Hurt busy-state behavior, while the branch test expects an old frame-20 locking Hurt pose. Main intentionally uses the later non-locking Hurt presentation. The branch is not patch-equivalent to the #184 or #207 merge commits; those merge commits are ancestors of current main. No unique required production change remains.
+- **`baseline/frontier-expedition-perf-8bf589d`:** the only changed path is `README.md`. Fetching its exact tip commit shows the complete patch is one temporary HTML comment marker used to trigger the pre-optimization performance workload. PR #209 states the baseline was measurement-only, completed, and never intended to merge. The marker has served its purpose; retain the existing **delete-candidate** disposition until a real delete operation is available.
+- **`feat/android-armv7-touch-controls`:** changed paths are `.github/workflows/godot-ci.yml`, `.gitignore`, `README.md`, `export_presets.cfg`, `project.godot`, `scripts/ui/hud.gd`, `scripts/ui/mobile_controls.gd`, `tests/README.md`, `tests/android_touch_controls.gd` and `tools/export_android_armv7.sh`. PR #128's closure comment names #136 as its replacement; #136's closure comment names current-main-based #152 as the replacement. This old branch is not patch-equivalent to #152 (branch-vs-#152-head compare: 21 ahead / 139 behind, 10 paths). #152 remains open/draft and Android remains deferred; this is a supersession chain, not a claim that Android is merged into main.
+- **`feat/frontier-world-generation`:** changed paths are `.github/workflows/godot-ci.yml`, `CONTEXT.md`, `ROADMAP_NEXT_LEVEL.md`, `assets/sprites/tiles.svg`, `scripts/autoload/save_system.gd`, `scripts/autoload/settings.gd`, `scripts/autoload/world_config.gd`, `scripts/main.gd`, `scripts/systems/nav_grid.gd`, `scripts/ui/pause_menu.gd`, `scripts/ui/world_map_panel.gd`, `scripts/world/world_map.gd`, `tests/README.md`, `tests/campaign_assault.gd`, `tests/frontier_world.gd`, `tests/input_rebinding.gd`, `tests/map_stages.gd`, `tests/parse_all_scripts.gd`, `tests/player_combat.gd`, `tests/resource_save_state.gd`, `tests/responsive_layout.gd`, `tests/territory_claims.gd`, `tests/world_config.gd`, `tools/run_diagnostics.sh` and `tools/run_tests.sh`. PR #18 explicitly records the Frontier implementation as transplanted through #10 and #16; both merge commits are ancestors of current main. The old branch is not patch-equivalent to either merge commit (54 ahead / 18 behind #10's merge, 54 ahead / 69 behind #16's merge); its old snapshot is superseded by the merged mainline sequence and later phases.
+- **Rival workforce QA pair:** #190's five changed paths are `.github/workflows/rendered-world-qa.yml`, `scripts/entities/enemy_economic_worker.gd`, `scripts/systems/enemy_civilization.gd`, `scripts/world/world_map.gd` and `tests/rival_physical_workforce_headed.gd`. #188's four are `.github/workflows/rendered-world-qa.yml`, `scripts/entities/enemy_economic_worker.gd`, `scripts/systems/enemy_civilization.gd` and `tests/rival_workforce_rendered_qa.gd`. They are not exact patch duplicates of each other or #189 (each is 7 ahead / 31 behind the #189 merge commit). Their closure comments explicitly state the production fixes were consolidated in #189. #189 is merged and its merge commit is an ancestor of current main; it uses the consolidated `rival-workforce-rendered-qa.yml` workflow and replacement `rival_physical_workforce.gd` / `shot_rival_workforce.gd` tests. Both old branches are superseded, not independent integration candidates.
+
+No branch was integrated, deleted or modified in this B batch. The remainder of the diverged inventory still requires bounded review.
+
+#### C — ordered PR review refreshed against current main
+
+All six PRs remain open and draft. The three active desktop PR heads and exact-head check-runs were refreshed:
+
+| PR | Head | Ahead / behind current main | Changed files | REST mergeability | Reviews | Exact-head checks |
+|---|---|---:|---:|---|---|---:|
+| #212 | `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c` | 27 / 32 | 14 | clean | 1 COMMENTED, 0 approvals | 74/74 success |
+| #213 | `c336f7923e9b522898bd778f311c0382bf68d4d2` | 57 / 32 | 12 | clean | 3 COMMENTED, 0 approvals | 72/72 success |
+| #210 | `c1c87dbb6b01dcfb9e3d7aae5c19d70db5ccd541` | 5 / 32 | 4 | clean | 1 COMMENTED, 0 approvals | 71/71 success |
+
+- GitHub's raw REST PR detail reports `mergeable=true` and `mergeable_state=clean` for #212, #213 and #210. The normalized PR fetch returned `mergeable=false` during the same refresh; the REST result is recorded as the live mergeability reading and the connector inconsistency is noted.
+- **#212 first:** its 14-file set remains unchanged. All 74 exact-head checks pass. Its only review is COMMENTED, not APPROVED. The review's normal-speed 1280×720 desktop acceptance gate remains unresolved: melee sweep, shield cue and Keep fracture readability among multiple actors/HUD have not been demonstrated in a normal-speed desktop capture. **Hold; do not merge.**
+- **#213 second:** all 72 exact-head checks pass and the latest COMMENTED review says the larger debris fragments are now visible in the frame-6 1280×720 capture. Three reviews are COMMENTED, none approved. The six shared paths with #212 remain `enemy_combat_lifecycle.gd`, `siege_engine_behavior.gd`, `building.gd`, `combat_visual_feedback.gd`, `tests/combat_visual_feedback.gd` and `tests/siege_engine_behavior.gd`. Preserve one damage application, derive impact direction once, keep source-aware and fallback damage paths, and retain both PRs' regression assertions. Do not reconcile/merge until #212's visual acceptance gate is satisfied and the combined patch is reviewed.
+- **#210 third:** all 71 exact-head checks pass. Its one COMMENTED review still requires a multi-frame live Hunter/Healer work-cycle capture; the existing fixed `manual_progress = 0.30` pose is not a live work-loop proof. `villager.gd` overlaps #212, so reconcile only after the combat/villager shared changes are understood. **Hold; do not merge.**
+- #214 remains draft pending actual Acer Aspire One A0756 measurements. #150 and #152 remain draft/parked because Android is deferred. No PR was merged or closed in this pass.
+
+#### D — baseline and capability refresh
+
+- Live main listing still reports `protected = false`; rulesets GET returns `[]`; branch-protection GET returns HTTP 403 `Resource not accessible by integration`.
+- The GitHub connector tool catalogue exposes no branch-delete/delete-ref operation and no branch-protection/ruleset write operation. No protection was enabled and no ref was moved.
+- The GitHub browser sign-in card has been started but the browser profile still reports no signed-in GitHub site. No browser action has been run. A genuine UI path remains pending the user's sign-in/save step; do not treat it as available yet.
+- `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+- Exact-main Godot CI [#46552417273](https://github.com/shimleabyte/hold-the-keep/actions/runs/46552417273) passed on the pre-append main SHA `f238c22c92aecd6d8cdd8ee0fd36397588958904`. The checkpoint update below creates a new main SHA; do not claim that new SHA has passed until its own run is checked.
+
+**A–D remain incomplete.** A is blocked on genuine deletion and exhaustive external-reference visibility; B still has undispositioned diverged branches; C has unresolved acceptance/reconciliation gates; D remains unprotected. Stage E remains locked.
