@@ -1557,3 +1557,51 @@ All six PRs remain open and draft. The three active desktop PR heads and exact-h
 - Exact-main Godot CI [#46552417273](https://github.com/shimleabyte/hold-the-keep/actions/runs/46552417273) passed on the pre-append main SHA `f238c22c92aecd6d8cdd8ee0fd36397588958904`. The checkpoint update below creates a new main SHA; do not claim that new SHA has passed until its own run is checked.
 
 **A–D remain incomplete.** A is blocked on genuine deletion and exhaustive external-reference visibility; B still has undispositioned diverged branches; C has unresolved acceptance/reconciliation gates; D remains unprotected. Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-03
+
+**Fresh live snapshot**
+- Default branch `main` is `b6070b08c7945e606ff40ece8fd462e13e2de2dc`.
+- Live branch listing returned 170 refs across two pages (100 + 70). The six open PRs remain #214, #213, #212, #210, #152 and #150; their heads are unchanged from the prior recorded inventory.
+- Latest exact-main Godot CI run [#46785665892](https://github.com/shimleabyte/hold-the-keep/actions/runs/46785665892) on this SHA is **cancelled**. The preceding main SHA `f238c22c92aecd6d8cdd8ee0fd36397588958904` passed Godot CI run [#46552417273](https://github.com/shimleabyte/hold-the-keep/actions/runs/46552417273). Do not treat the preceding run as validation of current main.
+- `worklist.md` still links to this checkpoint.
+
+#### B — bounded performance-branch audit: five additional branches
+
+All five comparisons below use exact current main `b6070b08c7945e606ff40ece8fd462e13e2de2dc`. Each comparison is diverged and has unique commits. The changed-path sets and tip commit histories were inspected; branch-specific PR searches returned no PR records. No exact patch-equivalence or replacement proof was established in this pass.
+
+| Branch | Ahead / behind | Changed paths | Unique tip commits / work | Disposition |
+|---|---:|---:|---|---|
+| `perf/flowfield-time-budget-mainline` | 5 / 256 | 6 | elapsed-time FlowField rebuild budget; construction/road tests and probe updates | **retain** |
+| `perf/p1-skip-road-pathfield-rebuilds` | 3 / 305 | 3 | skip navigation invalidation and FlowField rebuilds for road edits | **retain** |
+| `perf/p1-specialist-interceptor-scans` | 8 / 317 | 5 | throttle saboteur/siege specialist scans; preserve cached target behavior; stress-test cadence | **retain** |
+| `perf/p1-village-job-assignment-counters` | 3 / 304 | 3 | cache/count village job assignments; quota regression and performance probe | **retain** |
+| `perf/p2-bounded-wildlife-selection` | 3 / 305 | 2 | bounded heap selection for wildlife placement; reference-equivalence test | **retain** |
+
+Review notes:
+- `perf/flowfield-time-budget-mainline` and `perf/p1-skip-road-pathfield-rebuilds` both modify `scripts/systems/flow_field.gd`; the latter also modifies `scripts/systems/nav_grid.gd`. These are overlapping navigation/performance concerns and must not be combined without a line-level patch review and Godot 4.7 regression run.
+- The specialist-scan branch changes saboteur/siege behavior, enemy targeting, stress tests and performance measurement. Its target-cache fixes are correctness-sensitive; retain pending full patch review and exact-head validation.
+- The village-assignment branch changes `village.gd` and quota tests. It remains a distinct candidate, not proven superseded by the current worker-animation PR.
+- The wildlife-selection branch changes world-map candidate selection and its reference test. Retain until the bounded algorithm and deterministic/reference behavior are validated against Godot 4.7.
+- No branch was integrated, deleted or modified. These five are **retain** pending patch-level review and validation, not merge approvals.
+
+#### A — deletion capability and references
+
+- The 43 previously recorded candidates remain subject to the prior exact-tip/containment evidence. The latest tool catalogue still has no genuine branch-delete/delete-ref operation. `update_ref` is not deletion and remains unused for this purpose.
+- Actions history now shows the latest main run as cancelled; active workflow runs are not a deletion substitute. Deployment references remain inaccessible through the connected fetch integration, and external webhook/consumer references cannot be exhaustively enumerated.
+- No candidate was deleted.
+
+#### C — current PR gates
+
+- Six PRs remain open/draft with the same heads: #212 `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`, #213 `c336f7923e9b522898bd778f311c0382bf68d4d2`, #210 `c1c87dbb6b01dcfb9e3d7aae5c19d70db5ccd541`, #214 `23f53abd0698e0ce482def8d9b8ce9c8e1913a8f`, #152 `a405e8f92f1d9df5ebbea0b18a582ab4a073be15` and #150 `1d2e29063881f6060f08e3ca3e98202196e55531`.
+- The latest full PR/check evidence remains the 2026-12-02 snapshot recorded above: #212 74/74, #213 72/72 and #210 71/71 successful on their exact heads, but all remain unapproved and their visual/animation acceptance gates remain open. No PR was merged or closed.
+- #214 remains draft pending actual Acer Aspire One A0756 measurements. #150/#152 remain parked because Android is deferred.
+
+#### D — baseline
+
+- Main remains unprotected. Rulesets GET returns empty; branch-protection GET returns HTTP 403 `Resource not accessible by integration`. No branch-protection/ruleset write operation is exposed by the connected GitHub tools.
+- `worklist.md` continues to point to this checkpoint.
+- The current main SHA has no successful exact-SHA Godot CI run; run #46785665892 was cancelled. No final baseline is claimed.
+
+**A–D remain incomplete.** Stage E remains locked.
