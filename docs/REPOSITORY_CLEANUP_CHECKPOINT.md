@@ -1605,3 +1605,44 @@ Review notes:
 - The current main SHA has no successful exact-SHA Godot CI run; run #46785665892 was cancelled. No final baseline is claimed.
 
 **A–D remain incomplete.** Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-04
+
+**Live baseline**
+- Main was refreshed immediately before this checkpoint update at `7d458710aeaec407513a58b2bb71993d1800f5a2`.
+- Exact-main Godot 4.7 CI run [#47009655710](https://github.com/shimleabyte/hold-the-keep/actions/runs/47009655710) completed with conclusion **success** on that exact SHA.
+- `worklist.md` was fetched and still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+- The current branch listing remains paginated; this batch used the live refs for each branch below rather than historical branch counts.
+
+#### B — bounded branch audit: five more refs
+
+All comparisons use current main `7d458710aeaec407513a58b2bb71993d1800f5a2`. Ahead/behind counts and changed paths are from live compare-commits responses.
+
+| Branch | Tip | Ahead / behind | Changed paths | PR evidence | Disposition |
+|---|---|---:|---:|---|---|
+| `perf/priority-performance-pass` | `a8cb132cc7ee6b9275279adc10c88f90d9316fdc` | 14 / 301 | 11 | No PR head for this branch in the current all-state PR listing | **retain** |
+| `perf/reduce-raid-simulation-scans` | `9317f225bfe3ed33312a7ec7a7375e4812845ab9` | 8 / 52 | 4 | #208 closed unmerged; closure explicitly rejected the optimization because measured Frontier/Expedition frame times were worse and no repeatable A/B gain was demonstrated | **superseded (rejected)** |
+| `perf/territory-region-count-cache-mainline` | `87aa099c8421a71e863034382eef33ef4074c1a6` | 3 / 257 | 7 | #167 closed; its closure comment explicitly says superseded by merged #177 (`d5c2fe32d5604a9e5c79dccf5257c4150f6f70fe`) | **superseded** |
+| `perf/territory-region-index-mainline` | `04da3733b2dc888f099e835fcb3bfa89a2a52a26` | 1 / 256 | 3 | #168 closed unmerged; no closure comment or issue event explains why. #177 contains a different current-main reconstruction of regional caching, but no exact patch-equivalence proof was established | **retain** |
+| `qa/desktop-export-acceptance` | `1bf731378f95748579a0fc5c119724eb06bbbd8e` | 0 / 256 | 0 | No PR head in all-state PR listing; branch-specific Actions query returned zero runs | **delete-candidate** |
+
+Review notes:
+- `perf/priority-performance-pass` changes saboteur/siege behavior, enemy targeting, FlowField/navigation, village assignment and world-map behavior, with stress/performance tests. It overlaps multiple retained performance branches, so it is not a coherent isolated integration unit. Retain pending patch-level reconciliation and Godot 4.7 validation.
+- #208's PR body and closure decision are explicit: its full CI passed, but its measured Frontier and Frontier Expedition diagnostics did not show a repeatable gain; the optimization was rejected. This is a rejection/supersession disposition, not proof that an alternative implementation was merged.
+- #167's closure comment directly identifies #177 as the replacement. #177 merged as `d5c2fe32d5604a9e5c79dccf5257c4150f6f70fe`; its commit message states it integrates the current-main reconstruction of the regional cache work. No exact equivalence is claimed for the old branch tip.
+- #168 is deliberately retained rather than inferred superseded: its closed PR has no closure explanation, and the available evidence does not establish exact equivalence between its cached per-cell index and #177's regional land-count cache.
+- `qa/desktop-export-acceptance` is an additional behind-only ref outside the previously recorded 43-row candidate set. It is fully contained in main, has no PR record in the all-state listing, and has no branch-specific Actions runs. It is recorded as a delete-candidate, not deleted, because external deployment/webhook/consumer references remain unenumerable and the connector has no genuine branch-delete operation.
+
+No branch was integrated, deleted or moved. The retained performance branches require individual patch and Godot 4.7 review; no performance optimization is being accepted based solely on historical probe claims.
+
+#### A and D — refreshed blockers
+- The GitHub tool catalogue still exposes no branch-delete/delete-ref operation. `update_ref` is not deletion and was not used.
+- External deployment/webhook/consumer references remain inaccessible or unenumerable through the connected integration; no exhaustive no-reference claim is made.
+- Main remains unprotected; rulesets GET is empty and branch-protection GET remains unavailable to this integration with HTTP 403 `Resource not accessible by integration`. No protection-write operation is exposed.
+- No ref was moved or deleted; no protection was enabled.
+
+#### C — unchanged safety gate
+- The six previously recorded open PRs remain the active set in the checkpoint's latest PR review. No merge or closure was performed in this batch. #212's normal-speed desktop readability acceptance and approval remain outstanding; #213/#210 remain gated on shared-code reconciliation and rendered evidence; #214 still requires actual Acer Aspire One A0756 measurements; #150/#152 remain parked while Android is deferred.
+
+**A–D remain incomplete.** B has additional dispositions but still has undispositioned diverged refs. A still has genuine-deletion and external-reference blockers. C remains gated. D remains unprotected. Stage E remains locked.
