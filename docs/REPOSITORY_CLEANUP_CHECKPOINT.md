@@ -1646,3 +1646,31 @@ No branch was integrated, deleted or moved. The retained performance branches re
 - The six previously recorded open PRs remain the active set in the checkpoint's latest PR review. No merge or closure was performed in this batch. #212's normal-speed desktop readability acceptance and approval remain outstanding; #213/#210 remain gated on shared-code reconciliation and rendered evidence; #214 still requires actual Acer Aspire One A0756 measurements; #150/#152 remain parked while Android is deferred.
 
 **A–D remain incomplete.** B has additional dispositions but still has undispositioned diverged refs. A still has genuine-deletion and external-reference blockers. C remains gated. D remains unprotected. Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-05
+
+**Live baseline**
+- Refreshed `main` at `85fabd4d0467dada980d87ecc256b9d7b7669881`; branch inventory is 170 refs across two pages. Duplicate tip groups in this live inventory: [["c8719082f95d362e62b8a04f5c3d9ca2959da2c4",["feat/phase-09.3-late-act-reload-hardening","feat/phase-09.3-reload-acceptance"]],["65f852d6d923066ad38d2eb360e7299b949f20ff",["work/dev-h-frontier-rendered-repeatability","work/dev-h-frontier-rendered-repeatability-final"]]].
+- `worklist.md` was fetched from this main and still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+- Latest main workflow history: exact SHA `85fabd4d0467dada980d87ecc256b9d7b7669881` has Godot CI run [#47246070162](https://github.com/shimleabyte/hold-the-keep/actions/runs/47246070162) **cancelled**. The preceding `7d458710aeaec407513a58b2bb71993d1800f5a2` passed run #47009655710, but that does not validate current main.
+
+#### B — active-PR priority refresh
+
+All six open PRs were re-fetched. Their heads remain unchanged. Current-main comparisons:
+- #214: head `23f53abd0698e0ce482def8d9b8ce9c8e1913a8f`, ahead 3, behind 35; changed paths ["tools/hardware_acceptance_probe.gd"].
+- #213: head `c336f7923e9b522898bd778f311c0382bf68d4d2`, ahead 57, behind 35; changed paths [".github/workflows/fx-readability-qa.yml",".github/workflows/godot-ci.yml","scripts/behaviors/enemies/enemy_combat_lifecycle.gd","scripts/behaviors/siege_engine_behavior.gd","scripts/entities/building.gd","scripts/entities/combat_visual_feedback.gd","scripts/entities/fx_layer.gd","tests/combat_visual_feedback.gd","tests/fx_layer.gd","tests/shot_fx_readability.gd","tests/siege_engine_behavior.gd","tools/run_tests.sh"].
+- #212: head `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`, ahead 27, behind 35; changed paths [".github/workflows/combat-visual-qa.yml","scripts/behaviors/enemies/enemy_combat_lifecycle.gd","scripts/behaviors/shieldbearer_behavior.gd","scripts/behaviors/siege_engine_behavior.gd","scripts/entities/arrow.gd","scripts/entities/building.gd","scripts/entities/combat_visual_feedback.gd","scripts/entities/enemy.gd","scripts/entities/enemy_bolt.gd","scripts/entities/player.gd","scripts/entities/villager.gd","tests/combat_visual_feedback.gd","tests/shot_combat_engagement.gd","tests/siege_engine_behavior.gd"].
+- #210: head `c1c87dbb6b01dcfb9e3d7aae5c19d70db5ccd541`, ahead 5, behind 35; changed paths ["scripts/entities/sprite_anim.gd","scripts/entities/villager.gd","tests/animation_motion.gd","tests/shot_role_sprite_gameplay.gd"].
+- #152: head `a405e8f92f1d9df5ebbea0b18a582ab4a073be15`, ahead 15, behind 269; changed paths [".github/workflows/godot-ci.yml",".gitignore","README.md","export_presets.cfg","project.godot","scripts/ui/hud.gd","scripts/ui/mobile_controls.gd","tests/README.md","tests/android_touch_controls.gd","tools/export_android_armv7.sh","tools/run_tests.sh"].
+- #150: head `1d2e29063881f6060f08e3ca3e98202196e55531`, ahead 10, behind 270; changed paths ["docs/ANDROID_DEVICE_QA.md"].
+
+The PRs remain open/draft. No merge was attempted: #212 remains first and still has the documented desktop readability/approval gate; #213 shares combat paths with #212; #210 shares villager host paths and remains dependent on understanding the combat changes; #214 remains hardware-evidence gated; #150/#152 remain parked for deferred Android work. No branch or PR state was mutated.
+
+#### A and D — live blockers
+
+- The connected GitHub tool catalogue still has no genuine branch-delete/delete-ref operation. `update_ref` only moves a ref and is not deletion; it was not used. No behind-only branch was deleted.
+- Deployment references are not available through the current integration; external webhook/consumer references cannot be exhaustively established.
+- Main protection remains unavailable: rulesets GET is empty and branch-protection GET previously returned HTTP 403 `Resource not accessible by integration`; no protection-write operation is exposed. No protection is claimed.
+
+**A–D remain incomplete.** B still requires dispositions for all diverged refs; C retains its acceptance gates; D remains unprotected. Stage E remains locked.
