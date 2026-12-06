@@ -1674,3 +1674,25 @@ The PRs remain open/draft. No merge was attempted: #212 remains first and still 
 - Main protection remains unavailable: rulesets GET is empty and branch-protection GET previously returned HTTP 403 `Resource not accessible by integration`; no protection-write operation is exposed. No protection is claimed.
 
 **A–D remain incomplete.** B still requires dispositions for all diverged refs; C retains its acceptance gates; D remains unprotected. Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-06
+
+**Live baseline and exact-main CI**
+- Refreshed main from the live branch listing: `45b5cf3db6807018366b281e339650422580f1d7`.
+- Exact-main Godot CI run [#47464291308](https://github.com/shimleabyte/hold-the-keep/actions/runs/47464291308) completed successfully on that exact SHA. This resolves the previous queued-run uncertainty for the current main baseline.
+- Refreshed branch inventory: 170 refs across two pages (100 + 70). Both previously recorded duplicate-tip groups remain present at `c8719082f95d362e62b8a04f5c3d9ca2959da2c4` and `65f852d6d923066ad38d2eb360e7299b949f20ff`.
+- `worklist.md` was fetched from current main and still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+#### C — PR #212 exact live review
+- PR #212 remains open, draft, and not merged. Its head is still `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`; current main is now 36 commits ahead of its common base while the PR has 27 unique commits ahead (compare status `diverged`, merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`). GitHub reports `mergeable=false` at this refresh.
+- Live changed-file list remains 14 files: combat visual QA workflow; enemy combat lifecycle; shieldbearer and siege behavior; arrow, building, combat feedback, enemy, enemy bolt, player and villager entities; combat feedback and siege behavior tests; and the live combat engagement capture.
+- Exact-head PR workflow query returned seven completed successful runs: Godot CI #42742842633; Battlefield Combat Visual QA #42742842502; Building Visual QA #42742842653; Campaign Simulation QA #42742842817; Builder Reachability QA #42742842505; Autonomous Wave Diagnostic #42742842641; Role Sprite Visual QA #42742842469. These validate the old PR head, not current main integration.
+- The only submitted review remains COMMENTED, not APPROVED. Its explicit acceptance finding remains unresolved: melee sweep difficult to distinguish amid sprites, shield cue too small, directional Keep fracture obscured by red hit flash. No normal-speed desktop acceptance evidence is present in the fetched PR body/comments. Therefore #212 is not merge-ready; no merge was attempted.
+
+#### A–D — unchanged capability and scope blockers
+- Current tool catalogue still exposes no genuine branch-delete operation; no refs were deleted or moved. External deployments/webhooks/consumers cannot be exhaustively enumerated through the available integration.
+- Main protection remains unverified/unavailable: prior rulesets GET was empty and branch-protection GET returned HTTP 403 `Resource not accessible by integration`; no protection-write operation is exposed. No protection is claimed.
+- The six open PRs remain #214, #213, #212, #210, #152 and #150. No PR was merged or closed in this run. #214 remains gated on real Acer Aspire One A0756 measurements; Android #150/#152 remain parked.
+
+**A–D remain incomplete.** Stage E remains locked.
