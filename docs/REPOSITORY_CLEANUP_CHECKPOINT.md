@@ -1696,3 +1696,33 @@ The PRs remain open/draft. No merge was attempted: #212 remains first and still 
 - The six open PRs remain #214, #213, #212, #210, #152 and #150. No PR was merged or closed in this run. #214 remains gated on real Acer Aspire One A0756 measurements; Android #150/#152 remain parked.
 
 **A–D remain incomplete.** Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-07
+
+**Live main and CI**
+- Live `refs/heads/main`: `7093d6feec9526d8fa591af5826e5db80f1aa8c2`.
+- Godot CI run [#47595044170](https://github.com/shimleabyte/hold-the-keep/actions/runs/47595044170) completed successfully on this exact SHA. This is the current verified baseline before this checkpoint-only update.
+- `worklist.md` was fetched from main; its opening text still names `docs/REPOSITORY_CLEANUP_CHECKPOINT.md` as the authoritative branch/PR inventory. The file also contains older conflicting implementation-baseline prose; treat that prose as historical, not authoritative.
+
+#### C — #212 / #213 shared combat-path reconciliation
+
+Live PR metadata refresh:
+- #212 remains open and draft; head `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`, base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`, 27 commits, 14 changed files. GitHub currently reports `mergeable=true`, `mergeable_state=clean` against that old base. This does not mean it is integrated with current main.
+- #213 remains open and draft; head `c336f7923e9b522898bd778f311c0382bf68d4d2`, same old base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`, 57 commits, 12 changed files. GitHub currently reports `mergeable=true`, `mergeable_state=clean` against that old base.
+- #212's exact-head check-runs endpoint reports 74 checks; the queried run set is completed successfully. Its PR review history remains COMMENTED, not APPROVED. The PR body itself retains the human acceptance gate: normal-speed desktop readability is not proven; melee sweep and shield cue were too small at gameplay zoom and the fracture mark was obscured by the hit flash.
+- #213 review history includes COMMENTED notes that its own exact-head 72-check Godot matrix and FX capture passed, and that the larger debris became visible in a later 1280x720 sequence. This does not resolve the combined-head requirement.
+
+**Concrete overlap contract remains mandatory before either merge:**
+- Shared paths include `scripts/behaviors/enemies/enemy_combat_lifecycle.gd`, `scripts/behaviors/siege_engine_behavior.gd`, `scripts/entities/building.gd`, `scripts/entities/combat_visual_feedback.gd`, `tests/combat_visual_feedback.gd`, and `tests/siege_engine_behavior.gd`.
+- Preserve one damage application per siege impact. The combined `take_damage_from()` path must derive source-side direction, set directional fracture state, and forward the same direction to the directional-debris `take_damage()` overload. Both normal and faction-assault impact paths should prefer the source-aware method when supported and retain a one-argument fallback for other targets. Keep both PRs' fracture and one-burst debris assertions.
+- #212's `villager.gd` edits are limited by its stated contract to combat feedback lifecycle, soldier attack event and archer string drawing; #210's civilian work-animation path is separate. Do not start #210 reconciliation until this combat merge contract is settled.
+
+No merge was attempted. The PRs are clean relative to their historical common base, but are not validated against current main and the required human gameplay acceptance/approval for #212 is absent. #213 remains draft pending deliberate shared-path reconciliation and combined-head Godot 4.7 plus rendered QA.
+
+#### A, B, D — no newly resolved blockers
+- Main branch currently remains the only verified baseline above. No branch deletion or ref movement was performed. The connector catalogue still has no genuine delete-ref operation; deployment/webhook/consumer reference visibility remains incomplete.
+- Diverged branch inventory remains incompletely dispositioned; no broad integration/deletion was attempted in this run.
+- Branch protection/ruleset write capability remains unavailable from this integration; do not claim protection enabled. Previously observed rulesets were empty and protection read returned 403.
+
+**A–D remain incomplete. Stage E remains locked.**
