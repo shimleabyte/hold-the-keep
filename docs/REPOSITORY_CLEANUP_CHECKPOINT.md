@@ -1726,3 +1726,46 @@ No merge was attempted. The PRs are clean relative to their historical common ba
 - Branch protection/ruleset write capability remains unavailable from this integration; do not claim protection enabled. Previously observed rulesets were empty and protection read returned 403.
 
 **A–D remain incomplete. Stage E remains locked.**
+
+
+### Autonomous cleanup refresh — 2026-12-08
+
+**Live baseline**
+- Refreshed `refs/heads/main`: `9bddcc8ba8336db228bc1e14779406d91bb99534`.
+- Exact-SHA Godot CI run [#47727215494](https://github.com/shimleabyte/hold-the-keep/actions/runs/47727215494) completed successfully on this exact main SHA.
+- Refreshed branch inventory: 170 refs across two pages (100 + 70). The six open PRs remain #214, #213, #212, #210, #152 and #150; all are still draft and point to the same heads recorded in the preceding refresh.
+- `worklist.md` still identifies this file as the authoritative checkpoint. Its older implementation-baseline paragraphs remain historical and are not used as current state.
+
+#### B — bounded performance-branch reconciliation: five live comparisons
+
+All comparisons below use exact current main `9bddcc8ba8336db228bc1e14779406d91bb99534`. These are current live tip comparisons, not historical counts.
+
+| Branch | Tip | Unique commits ahead / behind | Changed paths | Disposition |
+|---|---|---:|---:|---|
+| `perf/flowfield-time-budget-mainline` | `e394db002e09a3125ccfa8c3de90a4259644fdea` | 5 / 261 | 6 | **retain** |
+| `perf/p1-skip-road-pathfield-rebuilds` | `4b346f47ffe01e8d36cf2e3e26f03b8b8749cb2a` | 3 / 310 | 3 | **retain** |
+| `perf/p1-specialist-interceptor-scans` | `874d0805d771e688f40329c9f71d63d14fd25619` | 8 / 322 | 5 | **retain** |
+| `perf/p1-village-job-assignment-counters` | `976bcc379d42051bbd48713c675c758696ec3644` | 3 / 309 | 3 | **retain** |
+| `perf/p2-bounded-wildlife-selection` | `6ddeacd5c23de528ada33a449204053169d3fe57` | 3 / 310 | 2 | **retain** |
+
+Changed-path evidence:
+- FlowField time-budget branch: `scripts/systems/flow_field.gd`, `tests/building_controls.gd`, `tests/construction_sites.gd`, `tests/regional_control_roads.gd`, `tools/performance_probe.gd`, `worklist.md`.
+- Road pathfield-rebuild branch: `scripts/systems/flow_field.gd`, `scripts/systems/nav_grid.gd`, `tests/frontier_world.gd`.
+- Specialist interceptor branch: `scripts/behaviors/saboteur_behavior.gd`, `scripts/behaviors/siege_engine_behavior.gd`, `scripts/entities/enemy.gd`, `tests/faction_warfare_stress.gd`, `tools/performance_probe.gd`.
+- Village assignment counters branch: `scripts/systems/village.gd`, `tests/villagers_economy.gd`, `tools/performance_probe.gd`.
+- Bounded wildlife branch: `scripts/world/world_map.gd`, `tests/frontier_world.gd`.
+
+The FlowField and road-rebuild branches are not equivalent: their direct tip comparison is diverged (3 commits unique to the road branch, 54 unique to the FlowField branch), with overlapping `scripts/systems/flow_field.gd` plus distinct navigation/test paths. The remaining three branches also touch separate subsystems or test/probe paths; no exact patch-equivalence evidence was found in this batch. Their production changes are not being integrated based on file overlap or historical performance claims. Retain pending patch-level review and Godot 4.7 validation on current main.
+
+No branch was integrated, deleted or moved in this batch.
+
+#### A and D — refreshed capability blockers
+- The 43 recorded behind-only candidates remain listed in the prior candidate table. This run did not repeat all 43 ancestry comparisons, so the earlier candidate-specific proof remains anchored to its recorded main snapshot; no new deletion safety claim is made.
+- The current tool catalogue still exposes no genuine branch-delete/delete-ref operation. No ref update was used as a substitute. Deployment endpoints remain unavailable through the integration, and external webhook/consumer references remain unenumerable.
+- Rulesets GET remains empty. The integration's prior branch-protection GET returned HTTP 403 `Resource not accessible by integration`; no protection-write operation is exposed. Main is not claimed protected.
+
+#### C — live PR status
+- All six open PRs remain open and draft: #214, #213, #212, #210, #152 and #150. No merge or closure was performed.
+- #212 remains first in sequence; its missing normal-speed desktop readability acceptance and approval remain blocking. #213 still shares combat paths with #212. #210 remains gated on the settled combat/villager changes and live multi-frame role-cycle evidence. #214 remains gated on actual Acer Aspire One A0756 measurements. #150/#152 remain parked while Android is deferred.
+
+**A–D remain incomplete.** Stage E remains locked.
