@@ -1769,3 +1769,44 @@ No branch was integrated, deleted or moved in this batch.
 - #212 remains first in sequence; its missing normal-speed desktop readability acceptance and approval remain blocking. #213 still shares combat paths with #212. #210 remains gated on the settled combat/villager changes and live multi-frame role-cycle evidence. #214 remains gated on actual Acer Aspire One A0756 measurements. #150/#152 remain parked while Android is deferred.
 
 **A–D remain incomplete.** Stage E remains locked.
+
+
+### Autonomous cleanup refresh — 2026-12-09
+
+**Live main and exact-SHA CI**
+- Refreshed `refs/heads/main`: `a7201f88062434f5fa61d8f93bd9bc25113de8cf`.
+- Godot CI run [#47961799339](https://github.com/shimleabyte/hold-the-keep/actions/runs/47961799339) completed with conclusion **success** on that exact SHA.
+- The checkpoint's current branch inventory still needs a full fresh page-count reconciliation before any aggregate count is asserted. The two live branch-list pages were fetched in this run; all 170 branch records in the returned pages were retained as the current scan input.
+- `worklist.md` still names this checkpoint as the authoritative inventory.
+
+#### B — five-branch bounded audit: rival workforce / lifecycle QA
+
+All compare results use exact main `a7201f88062434f5fa61d8f93bd9bc25113de8cf`.
+
+| Branch | Tip | Ahead / behind | Changed paths | Disposition |
+|---|---|---:|---|---|
+| `qa/rival-workforce-headed-acceptance` | `116a29dec814db719ee1a3dcd9e248d47f98e74e` | 7 / 147 | rendered-world workflow; enemy economic worker; enemy civilization; world map; headed acceptance test | **retain** |
+| `qa/rival-workforce-rendered-acceptance` | `a3d4b42e14be4f376ec2c28ca65fd35d822083a6` | 7 / 147 | rendered-world workflow; enemy economic worker; enemy civilization; dedicated rendered QA test | **retain** |
+| `test/villager-lifecycle-recovery` | `763e12b4543174df3f354c795b587b12e02e130f` | 10 / 304 | Godot CI workflow; tests README; lifecycle recovery test; test runner | **superseded** |
+| `qa/headed-mode-source-export` | `185888507a0197ef50711672948f118844daf122` | 0 / 64 | none (tip fully contained) | **A: behind-only candidate; not deleted** |
+| `fix/rival-worker-cargo-conservation` | `a9c5319f3a4249dd27fb908960094aec530cac68` | 0 / 147 | none (tip fully contained) | **A: behind-only candidate; not deleted** |
+
+Evidence and distinctions:
+- The two rival-workforce QA branches share merge base `a9c5319f3a4249dd27fb908960094aec530cac68`, but are not patch-equivalent. Their tip comparison is diverged 7/7. Both alter `enemy_economic_worker.gd` and `enemy_civilization.gd`, but their workflow additions differ (68 vs 56 lines), and their tests are separate files: `tests/rival_physical_workforce_headed.gd` (481 lines) versus `tests/rival_workforce_rendered_qa.gd` (607 lines). Keep both for deliberate patch-level reconciliation; do not combine merely because their intent overlaps.
+- Their PRs #190 and #188 are closed unmerged (both closed 2026-11-08); both describe distinct actual-window/rendered acceptance coverage and gameplay fixes. Neither PR was merged. No push-event workflow runs were returned for their current tips. Their closed PR history is not proof that the work is in main.
+- `test/villager-lifecycle-recovery` is proven superseded by merged PR #159: closed PR #151 explicitly records that replacement and says the rebuilt lifecycle regression passed 56/56 Godot CI jobs. No merge/deletion action was needed.
+- `qa/headed-mode-source-export` is fully contained in main (ahead 0); its push workflow query returned failed Godot CI run #42553213921. It is not a diverged branch and remains an A candidate, not an integration target.
+- `fix/rival-worker-cargo-conservation` is also fully contained (ahead 0); its tip is the common base of the two workforce QA branches. No separate changed paths remain against main.
+
+No production code was integrated, no branch was deleted or moved, and no PR state was changed.
+
+#### A and D — capability limits rechecked
+- The available GitHub tool catalogue still has no genuine branch-delete/delete-ref operation. `update_ref` is not deletion and was not used. These two newly observed behind-only refs join the 43 recorded candidates for later reconciliation; the prior 43 were not all individually re-compared in this batch.
+- Deployment references and external webhook/consumer references remain inaccessible or not exhaustively enumerable through this integration.
+- Live rulesets GET returned an empty array. The connector catalogue exposes no ruleset/branch-protection write operation; prior branch-protection GET returned HTTP 403 `Resource not accessible by integration`. Main is not protected and no protection claim is made.
+
+#### C — current active PR state
+- Live open PRs remain #214, #213, #212, #210, #152 and #150; all are draft. #212 currently reports `mergeable=false` and #213 also reports `mergeable=false`. Neither is merge-ready against current main. Their exact-head and rendered acceptance gates remain unresolved; #210 remains behind the shared-code gate. #214 remains hardware-evidence gated; Android #150/#152 remain parked.
+- No PR was merged or closed in this run.
+
+**A–D remain incomplete.** B has additional dispositions but the diverged inventory is not complete. A remains blocked by deletion capability and external-reference visibility. C remains gated. D remains unprotected. Stage E remains locked.
