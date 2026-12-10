@@ -1810,3 +1810,40 @@ No production code was integrated, no branch was deleted or moved, and no PR sta
 - No PR was merged or closed in this run.
 
 **A–D remain incomplete.** B has additional dispositions but the diverged inventory is not complete. A remains blocked by deletion capability and external-reference visibility. C remains gated. D remains unprotected. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-10
+
+Live GitHub state was refreshed for this run. The two-page branch search returned 170 refs total (100 on page one, 70 on page two; no next cursor). Current `main` resolves to `bd01d11d017114bcbe85257dcee9974b5b4db5af`. Exact-main push workflow run [#48206065985](https://github.com/shimleabyte/hold-the-keep/actions/runs/48206065985) completed successfully (Godot CI) on that SHA. This validates the current code baseline; a subsequent documentation-only checkpoint commit will require its own run.
+
+### B — bounded branch audit (five branches)
+
+Compared each branch against current `main` using GitHub's commit comparison endpoint. Counts below are unique commits ahead / commits behind; file lists are the changed paths returned by that comparison.
+
+| Branch | Ahead / behind | Changed paths | Disposition and evidence |
+|---|---:|---|---|
+| `work/dev-f-villager-role-architecture` | 1 / 431 | `.github/workflows/godot-ci.yml`; eight new role/registry modules under `scripts/behaviors/villagers/`; `scripts/entities/villager.gd`; `tests/villager_role_architecture.gd`; `tools/run_tests.sh` | **retain**. Large, old-base alternative architecture touching the shared villager host and role ownership. No safe equivalence or isolated integration established in this bounded pass. |
+| `work/dev-i-enemy-combat-lifecycle` | 4 / 412 | `scripts/behaviors/enemies/enemy_combat_lifecycle.gd`; `scripts/entities/enemy.gd` | **retain**. Historical enemy-host refactor; unique commits and production-file overlap remain to be reconciled against the merged lifecycle work. |
+| `work/dev-i-enemy-patrol-controller` | 0 / 493 | none | **delete-candidate** (behind-only). Tip is contained in current main by compare result; still requires exhaustive PR/workflow/live-reference checks and a genuine delete capability. No deletion performed. |
+| `work/dev-i-enemy-raid-behavior` | 6 / 420 | `scripts/behaviors/enemies/enemy_raid_behavior.gd`; `scripts/entities/enemy.gd` | **retain**. Distinct historical enemy-raid implementation with shared-host overlap; no patch-equivalence proof or Godot 4.7 validation against current main in this pass. |
+| `work/worker-resource-awareness` | 5 / 306 | `scripts/entities/villager.gd`; `tests/frontier_worker_ai.gd` | **retain**. Distinct villager/Frontier worker changes; cannot safely integrate without full patch review against current worker lifecycle. |
+
+No patches were integrated. The four retained branches have not been labeled superseded because this pass did not establish exact semantic replacement or patch equivalence. The behind-only branch is only a candidate, not deletion-approved.
+
+### Live PR refresh
+
+GitHub search currently returns the six documented open PRs: #214, #213, #212, #210, #152 and #150. All six remain open and draft. PR #212's recorded review is COMMENTED, not approval; the same is true of #210 and #213. No merge or closure was justified. #212 remains first, #213 second, #210 after shared villager/combat reconciliation; #214 remains gated on actual Acer Aspire One A0756 measurements; Android #150/#152 remain parked.
+
+Current compare results for the three desktop PR heads:
+- #212 branch: 27 ahead / 40 behind; 14 changed paths.
+- #213 branch: 57 ahead / 40 behind; 12 changed paths.
+- #210 branch: 5 ahead / 40 behind; 4 changed paths.
+All three share merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`, not current main. #212/#213 overlap in enemy combat lifecycle, siege behavior, building damage, combat feedback and their tests. #210 changes `sprite_anim.gd`, `villager.gd`, and animation/rendered-role tests. They must not be independently merged based on historical CI claims.
+
+### A and D blockers reconfirmed
+
+The connected GitHub tool inventory exposes branch search/listing and ref updates, but no genuine branch-delete operation. No ref was moved or deleted. The 43 recorded candidates were not individually re-compared in this run; the historical list is therefore not re-certified as a whole against this SHA. The additional behind-only branch above is also not deletion-approved because live-reference checks are incomplete.
+
+No branch-protection/ruleset write operation is exposed in the connected GitHub tool inventory. Previous protection access returned HTTP 403 and ruleset listing was empty. Main protection is not enabled or claimed. `worklist.md` still references `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+**A–D remain incomplete.** Do not record a final clean checkpoint or begin Stage E until all branch dispositions, PR dispositions, genuine deletion/protection requirements, and exact-main CI evidence are resolved.
