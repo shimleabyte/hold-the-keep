@@ -1847,3 +1847,31 @@ The connected GitHub tool inventory exposes branch search/listing and ref update
 No branch-protection/ruleset write operation is exposed in the connected GitHub tool inventory. Previous protection access returned HTTP 403 and ruleset listing was empty. Main protection is not enabled or claimed. `worklist.md` still references `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
 
 **A–D remain incomplete.** Do not record a final clean checkpoint or begin Stage E until all branch dispositions, PR dispositions, genuine deletion/protection requirements, and exact-main CI evidence are resolved.
+
+
+## Autonomous cleanup refresh — 2026-12-11
+
+Current `main` was re-verified as `7f716f144a2581ff3bd338b8f14cc38424cb5674` (comparison of this SHA to `main` returned identical). The live two-page branch search returned 170 branch names (100 + 70; no further cursor). Open-PR search returned the six documented PRs: #214, #213, #212, #210, #152 and #150. All remain open and draft. No production branch was changed.
+
+### B — duplicate-tip groups re-audited
+
+Compared both recorded duplicate-tip pairs directly against current `main` and against each other. Both pairs still have identical tips (compare status `identical`, 0 ahead / 0 behind between the paired refs).
+
+| Branch | Main comparison | PR history | Disposition |
+|---|---:|---|---|
+| `feat/phase-09.3-late-act-reload-hardening` | 6 ahead / 750 behind; `tests/README.md`, `tests/campaign_reload_hardening.gd` | PR #56 closed explicitly as superseded by #57; #57 merged | **superseded** by the identical-tip branch/PR #57 implementation. |
+| `feat/phase-09.3-reload-acceptance` | 6 ahead / 750 behind; same two paths | PR #57 merged | **superseded** in the sense that its work is already represented by merged PR #57; do not integrate again. |
+| `work/dev-h-frontier-rendered-repeatability` | 7 ahead / 399 behind; `.github/workflows/rendered-world-qa.yml`, `tests/shot_frontier_seed_compare.gd` | PR #130 closed unmerged; PR #132 references the same work and is also closed unmerged | **superseded** by the exact identical-tip final branch as a duplicate ref only; no claim that its work is merged. |
+| `work/dev-h-frontier-rendered-repeatability-final` | 7 ahead / 399 behind; same two paths | PR #132 closed unmerged | **retain** as the single canonical recovery ref for this unmerged QA tooling until its disposition is established. |
+
+The two reload-hardening branches share exact tip `c8719082f95d362e62b8a04f5c3d9ca2959da2c4`; PR #56's body explicitly says it was superseded by #57, and #57 is merged. The Frontier rendered-repeatability branches share exact tip `65f852d6d923066ad38d2eb360e7299b949f20ff`. Their PRs are closed, but neither search result reports a merge; therefore the final branch is retained rather than discarded as integrated work.
+
+The compare endpoint supplied changed-file sets and ahead/behind counts. This pass did not inspect every commit patch or establish workflow/artifact references for the Frontier pair, so no branch deletion is authorized. No branch was deleted, moved, merged, or force-updated.
+
+### A, C, D status
+
+- **A:** The 43 historical behind-only names have not all been re-compared to this main SHA. The GitHub tool inventory still exposes no genuine branch-delete operation. No ref was altered to imitate deletion. Other external live references remain unenumerated.
+- **C:** Reviews for #212, #213 and #210 remain COMMENTED, not APPROVED. The review records continue to require normal-speed combat readability for #212, combined siege/building damage reconciliation and full exact-head validation for #213, and multi-frame live work-cycle evidence plus shared-villager reconciliation for #210. #214 remains gated on actual Acer Aspire One A0756 measurements; #150/#152 remain parked for deferred Android.
+- **D:** The connected GitHub tool inventory exposes no branch-protection/ruleset write operation. Earlier protection access returned HTTP 403 and ruleset listing was empty. Main protection is not enabled or claimed. `worklist.md` still points to this checkpoint.
+
+**A–D remain incomplete.** Do not begin Stage E until all branch dispositions, PR dispositions, and protection requirements are actually resolved.
