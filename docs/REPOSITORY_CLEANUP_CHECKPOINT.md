@@ -1875,3 +1875,29 @@ The compare endpoint supplied changed-file sets and ahead/behind counts. This pa
 - **D:** The connected GitHub tool inventory exposes no branch-protection/ruleset write operation. Earlier protection access returned HTTP 403 and ruleset listing was empty. Main protection is not enabled or claimed. `worklist.md` still points to this checkpoint.
 
 **A–D remain incomplete.** Do not begin Stage E until all branch dispositions, PR dispositions, and protection requirements are actually resolved.
+
+
+## Live cleanup continuation — 2026-12-12
+
+**Authoritative live main:** `93b03ee14338449e140c839933d64289dba6dc8b` (verified by comparing `main` to itself and inspecting the live default-branch ref). The previous checkpoint audit SHA `02263b146bd2ef644dc0feec67ab6c53c9182ad6` is stale. Exact-main Godot CI run [#48693256586](https://github.com/shimleabyte/hold-the-keep/actions/runs/48693256586) completed successfully on live main SHA `93b03ee14338449e140c839933d64289dba6dc8b`. This validates the current main before this documentation-only append.
+
+### A — two recorded behind-only candidates rechecked
+
+Both branches still exist. Comparisons use current main `93b03ee14338449e140c839933d64289dba6dc8b`:
+
+| Branch | Tip SHA | Compare (branch → main) | PR history | Push workflow runs | Disposition |
+|---|---|---:|---|---|---|
+| `feat/phase-06-factions-territorial-ai-rebased` | `38f6d19dcad0fdb91b206924a75f746f3eccf138` | main ahead 881; branch unique commits 0 | PR #21 closed | No push-event runs returned for the tip | Delete-candidate; not deleted |
+| `feat/phase-07-conquest-objectives-mainline` | `131e116a3330e0e01af26298ff8529157e335391` | main ahead 878; branch unique commits 0 | PR #28 closed | No push-event runs returned for the tip | Delete-candidate; not deleted |
+
+Both tips are fully contained in current main (reverse compare status `ahead`, `behind_by=0`). PR search found only their respective closed PRs. The workflow-run lookup for each exact tip with event `push` returned no runs. This does not enumerate deployments, repository/environment secrets, webhooks, or every external consumer; therefore these are not declared safe for deletion. No genuine branch-delete operation is exposed by the connected GitHub tools. Do not use `update_ref` as a substitute. No ref was moved or deleted.
+
+### C — #212 current comparison
+
+PR #212 remains open and draft. Its current head branch resolves to `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`; current main comparison is 27 commits ahead / 42 behind from merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. The changed-file set remains 14 paths: `.github/workflows/combat-visual-qa.yml`, the enemy combat lifecycle, shieldbearer/siege behavior, arrow/building/combat feedback/enemy/player/villager production scripts, and the three corresponding combat/rendered regression files. Exact-head Godot CI and six related visual/simulation workflows all report success (runs #42742842633, #42742842502, #42742842653, #42742842817, #42742842505, #42742842641, #42742842469). The only submitted review remains COMMENTED, not APPROVED; it explicitly records unresolved normal-speed combat readability concerns. Do not merge.
+
+### Live-state correction and remaining limits
+
+The actual live main SHA is `93b03ee14338449e140c839933d64289dba6dc8b`. Any prior run summary naming later main commits not present on this live ref must not be treated as verified repository state. `worklist.md` still links to this checkpoint, but its embedded implementation snapshots are historical and should not be read as live inventory.
+
+A–D remain incomplete. The original 43-candidate set has not yet been exhaustively revalidated at this main SHA; only the two branches above were checked in this batch. The complete diverged inventory still needs dispositions. The six open PRs remain #212, #213, #210, #214, #152 and #150; #214 stays draft pending actual Acer Aspire One A0756 measurements, and Android #150/#152 stay parked. Main branch protection/rulesets remain unconfigured; the connector exposes no ruleset/protection write operation. Stage E remains locked.
