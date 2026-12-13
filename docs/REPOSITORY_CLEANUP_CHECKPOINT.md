@@ -1901,3 +1901,24 @@ PR #212 remains open and draft. Its current head branch resolves to `6d0ce0f69c4
 The actual live main SHA is `93b03ee14338449e140c839933d64289dba6dc8b`. Any prior run summary naming later main commits not present on this live ref must not be treated as verified repository state. `worklist.md` still links to this checkpoint, but its embedded implementation snapshots are historical and should not be read as live inventory.
 
 A–D remain incomplete. The original 43-candidate set has not yet been exhaustively revalidated at this main SHA; only the two branches above were checked in this batch. The complete diverged inventory still needs dispositions. The six open PRs remain #212, #213, #210, #214, #152 and #150; #214 stays draft pending actual Acer Aspire One A0756 measurements, and Android #150/#152 stay parked. Main branch protection/rulesets remain unconfigured; the connector exposes no ruleset/protection write operation. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-13
+
+**Live main verified:** `c1cdc500710b4749cc2946894fefe658dd0a9bf2`. Latest commit search identifies this as the newest repository commit (2026-12-12 08:35 +07:00); exact-SHA push workflow lookup returns Godot CI run [#48913837156](https://github.com/shimleabyte/hold-the-keep/actions/runs/48913837156), completed successfully. This supersedes the stale prior statement that main was `93b03ee...`; that was the parent before the documentation append.
+
+### C — PR #212 revalidated first
+
+Live PR metadata: open, draft, mergeable=true, head `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`, 14 changed files. Current compare against main: 27 commits ahead / 43 behind, merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. Exact changed paths: `.github/workflows/combat-visual-qa.yml`; `scripts/behaviors/enemies/enemy_combat_lifecycle.gd`; `scripts/behaviors/shieldbearer_behavior.gd`; `scripts/behaviors/siege_engine_behavior.gd`; `scripts/entities/arrow.gd`; `scripts/entities/building.gd`; `scripts/entities/combat_visual_feedback.gd`; `scripts/entities/enemy.gd`; `scripts/entities/enemy_bolt.gd`; `scripts/entities/player.gd`; `scripts/entities/villager.gd`; `tests/combat_visual_feedback.gd`; `tests/shot_combat_engagement.gd`; `tests/siege_engine_behavior.gd`.
+
+Exact-head historical checks remain successful: Godot CI #42742842633, Battlefield Combat Visual QA #42742842502, Building Visual QA #42742842653, Campaign Simulation QA #42742842817, Builder Reachability QA #42742842505, Autonomous Wave Diagnostic #42742842641, and Role Sprite Visual QA #42742842469. These are PR-head runs, not current-main runs. The only submitted review remains COMMENTED (not APPROVED), explicitly withholding visual acceptance until melee, shield, and directional fracture cues are readable during normal-speed desktop gameplay. #212 remains draft; no merge. No new rendered artifact or human desktop acceptance was found.
+
+### A, B, D status
+
+The 43 behind-only names remain historical; this run did not exhaustively recompare all 43 against `c1cdc500...`. No branch-delete API is exposed; `update_ref` is not a deletion substitute. No ref was changed. External deployments/webhooks/consumers remain outside the available reference audit.
+
+The diverged inventory still lacks complete per-branch dispositions; no production integration was justified in this bounded batch. The live six-PR set remains #212, #213, #210, #214, #152 and #150. #213/#210 remain ordered behind #212 reconciliation; #214 remains gated on actual Acer Aspire One A0756 measurements; Android #150/#152 remain parked.
+
+No branch-protection/ruleset write operation is exposed. Prior protection access returned HTTP 403; no protection is enabled or claimed. `worklist.md` continues to point to this checkpoint.
+
+**A–D remain incomplete.** No final clean checkpoint and no Stage E transition are authorized.
