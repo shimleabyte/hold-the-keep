@@ -1922,3 +1922,24 @@ The diverged inventory still lacks complete per-branch dispositions; no producti
 No branch-protection/ruleset write operation is exposed. Prior protection access returned HTTP 403; no protection is enabled or claimed. `worklist.md` continues to point to this checkpoint.
 
 **A–D remain incomplete.** No final clean checkpoint and no Stage E transition are authorized.
+
+
+## Autonomous cleanup refresh — 2026-12-14
+
+**Live main ref re-read:** `40448f59112cc9dfde6ebd03183ebb6f6142416f`. The repository default-branch ref currently points to this SHA (not the older `c1cdc500...` snapshot cited in the preceding refresh). Exact-SHA push workflow lookup returned Godot CI run [#49052338288](https://github.com/shimleabyte/hold-the-keep/actions/runs/49052338288), completed successfully. This validates the current main SHA.
+
+### Live inventory and reference limits
+
+The branch endpoint was fetched on both pages (100 entries on page 1; 70 entries on page 2; 170 total names returned). The inventory includes `main`; no branch was deleted or moved. The original 43 behind-only list remains a historical candidate set and has not been exhaustively re-compared against this live main SHA in this run. No genuine branch-delete function is exposed by the connected GitHub tools; `update_ref` is explicitly not a deletion mechanism and was not used. Deployments, hooks/webhooks and other external consumers were not exhaustively enumerated.
+
+### C — current PR spot-check
+
+The open-PR endpoint still returned the documented six-PR set: #212, #213, #210, #214, #152 and #150. #212 remains open/draft at head `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`; its existing seven named validation runs are historical PR-head evidence, not evidence of integration with current main. Its body/review record still requires normal-speed desktop visual acceptance and an approving review. #210 remains open/draft at `c1c87dbb6b01dcfb9e3d7aae5c19d70db5ccd541` and explicitly requires live multi-role work-cycle acceptance. #213 remains open/draft; its documented directional-FX changes overlap the combat/building surface in #212 and must be reconciled before #210. No PR was merged or closed.
+
+#214 remains draft until actual Acer Aspire One A0756 measurements are attached. #150 and #152 remain parked because Android is deferred.
+
+### D — protection and worklist
+
+Rulesets GET returned an empty array. The connected GitHub toolset exposes no branch-protection/ruleset write action, and the repository administration endpoint has previously returned HTTP 403. Main is therefore **not protected**; no protection is claimed. `worklist.md` was fetched and still links to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md` as the authoritative checkpoint, while its embedded implementation/branch counts are historical and explicitly subordinate.
+
+**A–D remain incomplete.** A's candidate/reference audit, B's complete per-branch dispositions, C's six final dispositions, and D's required protection remain unresolved. Stage E remains locked. No production patch, branch ref, or PR state was changed in this run.
