@@ -1943,3 +1943,27 @@ The open-PR endpoint still returned the documented six-PR set: #212, #213, #210,
 Rulesets GET returned an empty array. The connected GitHub toolset exposes no branch-protection/ruleset write action, and the repository administration endpoint has previously returned HTTP 403. Main is therefore **not protected**; no protection is claimed. `worklist.md` was fetched and still links to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md` as the authoritative checkpoint, while its embedded implementation/branch counts are historical and explicitly subordinate.
 
 **A–D remain incomplete.** A's candidate/reference audit, B's complete per-branch dispositions, C's six final dispositions, and D's required protection remain unresolved. Stage E remains locked. No production patch, branch ref, or PR state was changed in this run.
+
+
+## Live cleanup refresh — 2026-12-15
+
+This section supersedes prior live-state snapshots above where they conflict. The latest repository commit returned by GitHub commit search is `dd5b25ed91ecedc8dd635f02cc43c498a392f778`. Its push-triggered Godot CI run #49189550041 is completed with conclusion `success`. This verifies that exact main checkpoint commit.
+
+### Current PR gate refresh
+
+Live PR metadata was fetched for all six documented open PRs. All six remain open and draft; none was merged or closed.
+
+- #212: mergeable; head `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`. Latest review remains COMMENTED, not APPROVED. It explicitly requires normal-speed desktop readability evidence for melee, shield and building-fracture cues. No approval or new gameplay acceptance evidence was returned.
+- #213: mergeable; head `c336f7923e9b522898bd778f311c0382bf68d4d2`. Reviews remain COMMENTED. The review records the required shared damage-path reconciliation with #212: one damage application, source-derived direction, fracture state plus debris direction, both siege paths preferring `take_damage_from()`, and retaining the one-argument fallback. Do not merge independently.
+- #210: mergeable; head `c1c87dbb6b01dcfb9e3d7aae5c19d70db5ccd541`. Still draft; shared villager/combat review and dynamic multi-frame work-cycle acceptance remain prerequisites.
+- #214: mergeable; head `23f53abd0698e0ce482def8d9b8ce9c8e1913a8f`. Still draft. Its body explicitly says it is a diagnostic probe and requires actual target-laptop measurements; none is attached in the PR metadata.
+- #150: mergeable; still draft and Android-deferred. No physical-device evidence is claimed.
+- #152: not mergeable at this fetch; still draft and Android-deferred. No physical-device evidence is claimed.
+
+### Current limitations and disposition
+
+The live repository metadata confirms default branch `main`, and repository permissions report admin/maintain/push for the connected identity. However, the available GitHub connector exposes no branch-delete action and no branch-protection/ruleset write action. Its available ref-update operation moves refs and is explicitly not a deletion substitute. No branch was deleted, moved, or force-updated. No PR was merged or closed.
+
+This run did not obtain a complete fresh branch enumeration, exhaustive deployment/webhook consumer inventory, or a fresh exact-tip comparison for all 43 recorded behind-only candidates. Therefore none of those candidates is newly approved for deletion, and the historical 170-branch inventory must not be presented as current.
+
+The diverged-branch disposition remains incomplete. The six PRs remain unresolved under the acceptance gates above. Main protection is not claimed enabled. A–D remain incomplete; Stage E remains locked. Keep `worklist.md` pointing to this checkpoint.
