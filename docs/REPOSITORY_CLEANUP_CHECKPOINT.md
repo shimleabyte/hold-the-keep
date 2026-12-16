@@ -1967,3 +1967,31 @@ The live repository metadata confirms default branch `main`, and repository perm
 This run did not obtain a complete fresh branch enumeration, exhaustive deployment/webhook consumer inventory, or a fresh exact-tip comparison for all 43 recorded behind-only candidates. Therefore none of those candidates is newly approved for deletion, and the historical 170-branch inventory must not be presented as current.
 
 The diverged-branch disposition remains incomplete. The six PRs remain unresolved under the acceptance gates above. Main protection is not claimed enabled. A–D remain incomplete; Stage E remains locked. Keep `worklist.md` pointing to this checkpoint.
+
+
+## Autonomous cleanup refresh — 2026-12-16
+
+**Live default-branch ref:** `77374f1c95d96fcbe55c80fea31b89d5666ffefa` (re-read from `refs/heads/main`). Exact-SHA push-triggered Godot CI run [#49439919569](https://github.com/shimleabyte/hold-the-keep/actions/runs/49439919569) completed successfully on this SHA. This validates current main before this documentation-only append. The repository branch endpoint returned 100 entries on page 1 and 70 on page 2 (170 names total in this enumeration). Open PR endpoint returned exactly six: #214, #213, #212, #210, #152 and #150; all remain open and draft.
+
+### A — first five recorded behind-only candidates rechecked
+
+Each branch tip was taken from the live branch listing and compared against the exact main SHA above (compare base=main, head=branch tip). All five have zero unique commits; their tip is an ancestor of main. Exact-tip push workflow lookups and PR history were also checked:
+
+| Branch | Tip SHA | Compare | Push runs at exact tip | PR evidence | Disposition |
+|---|---|---|---|---|---|
+| `art/faction-equipment-silhouette-pass` | `cf4d6933bb79bdafdf4a6788ddc95b8bd6ed25d1` | 0 ahead / 64 behind | none returned | PR #182 is merged, but its head was a different branch/SHA (`art/phase-08.9-villager-character-family`, `4185a436...`); no exact equivalence established | delete-candidate; retain pending exact patch/reference review |
+| `combat/player-skills-enemy-ai` | `ec2a41bd450c58cec2d75b7e3c00f7f02e6717e0` | 0 ahead / 1137 behind | none returned | no PR search result | delete-candidate; external refs not exhaustively checked |
+| `docs/update-phase-11-integration-status` | `d5c2fe32d5604a9e5c79dccf5257c4150f6f70fe` | 0 ahead / 214 behind | 3 completed successful push runs returned | no PR search result | retain pending investigation because exact tip has historical workflow runs |
+| `feat/blacksmith-forge` | `e74a90a8df059a37927251c6c3c1ae32bb4ddb18` | 0 ahead / 534 behind | none returned | no PR search result | delete-candidate; external refs not exhaustively checked |
+| `feat/character-animation-pass` | `4b5699018593dc61a1ebf46f8d34ae65535d04db` | 0 ahead / 1045 behind | none returned | no PR search result | delete-candidate; external refs not exhaustively checked |
+
+No branch was deleted. The connected GitHub tool inventory still exposes no genuine branch-delete operation. The exact-tip workflow lookup is limited to returned Actions runs and does not prove absence of deployments, hooks/webhooks, environment consumers, or external references. Do not infer deletion safety from zero push runs alone. PR #182 being merged does not prove the different candidate tip is patch-equivalent; no such equivalence is claimed.
+
+### Current A–D state
+
+- **A:** Five of the 43 historical candidates were freshly compared; 38 remain un-rechecked against this main SHA. Four of the five are behind-only delete-candidates pending exhaustive references; one is retained pending workflow-reference investigation. No deletion is possible through the currently exposed GitHub actions.
+- **B:** Complete per-branch disposition of the diverged inventory remains outstanding. This batch did not integrate production code.
+- **C:** Six open PRs remain unchanged. #212 must be reviewed first; #213 requires shared damage-path reconciliation; #210 follows after shared villager/combat changes. #214 stays draft pending real Acer Aspire One A0756 measurements; Android #150/#152 stay parked. No merge or closure was justified in this batch.
+- **D:** Exact-main Godot CI is green for `77374f1...` before this append. The new documentation commit still requires its own exact-SHA CI result. No branch-protection/ruleset write action is exposed; main remains unprotected. `worklist.md` continues to point to this checkpoint.
+
+**A–D remain incomplete.** The 43-candidate audit, complete diverged-branch dispositions, six PR dispositions, genuine branch deletion, and branch protection remain unresolved. Stage E remains locked.
