@@ -1995,3 +1995,39 @@ No branch was deleted. The connected GitHub tool inventory still exposes no genu
 - **D:** Exact-main Godot CI is green for `77374f1...` before this append. The new documentation commit still requires its own exact-SHA CI result. No branch-protection/ruleset write action is exposed; main remains unprotected. `worklist.md` continues to point to this checkpoint.
 
 **A–D remain incomplete.** The 43-candidate audit, complete diverged-branch dispositions, six PR dispositions, genuine branch deletion, and branch protection remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-17 (batch 2)
+
+**Live main SHA:** `ffa3d1745ea211c87deb3ea0303f67fcefff979a`, re-read from `refs/heads/main`. The repository branch endpoint was freshly enumerated across pages 1 and 2: 170 branch records returned. This count is current for this enumeration only.
+
+### A — next five recorded behind-only candidates
+
+Each tip was read from the live branch list and compared with exact main SHA `ffa3d174...` using GitHub compare (base=main, head=branch). All five returned `status=behind`, `ahead_by=0`, with no unique commits. Exact-tip push-triggered workflow lookups returned no runs. Branch-specific PR searches and PR fetches returned the following closed/merged history:
+
+| Branch | Tip SHA | Behind | PR history | Disposition |
+|---|---|---:|---|---|
+| `feat/frontier-world-generation-mainline` | `ba33b833139fde02be641183755be9aa509cb63e` | 952 | #10 and #16 closed, merged 2026-11-01 | delete-candidate; external refs not exhaustively checked |
+| `feat/healer-infirmary` | `7dc6ebf32ed7a8162ddcef5e82019d151643c3db` | 552 | #67 closed, merged 2026-11-03 | delete-candidate; external refs not exhaustively checked |
+| `feat/hunter-hunting-lodge` | `5ee139f0d4e44d268b1e0667b9d43bcd9ee3f557` | 685 | #64 closed, merged 2026-11-03 | delete-candidate; external refs not exhaustively checked |
+| `feat/multi-stronghold-campaign` | `aa52e91a72412a65aa99b8e75914af1cee678d45` | 945 | #13 and #17 closed, merged 2026-11-01 | delete-candidate; external refs not exhaustively checked |
+| `feat/phase-05-resource-worksites` | `8590955dc13b1de62a0480970df6cc4d9b13ab0d` | 918 | #19 closed, merged 2026-11-01 | delete-candidate; external refs not exhaustively checked |
+
+These results establish ancestry containment and that the associated PRs are closed/merged. They do not prove every PR head SHA equals the current branch tip, nor exclude deployment, webhook, environment, or external consumers. No deletion was performed. The connected GitHub action inventory still contains no genuine branch-delete operation; do not substitute a ref update.
+
+**A progress:** 10 of the 43 recorded candidates have now been compared against the current main SHA across the two recorded batches. The other 33 remain un-rechecked. None of the ten has been deleted.
+
+### D — exact-main CI and worklist check
+
+Exact-SHA push workflow lookup for current main `ffa3d174...` returned 1 workflow run(s): [{"id":49690363244,"name":"Godot CI","status":"completed","conclusion":"success"}].
+
+`worklist.md` was fetched from live main and still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`. No branch-protection/ruleset write operation is exposed by the connected GitHub tool set; main remains unprotected.
+
+### Current A–D state
+
+- **A:** Ten of 43 candidates compared against live main; 33 remain. All ten are contained. No branch deletion is possible through the exposed operations; other external references are not exhaustively observable.
+- **B:** Complete individual dispositions for the diverged inventory remain outstanding. No production integration was performed.
+- **C:** The six documented PRs remain the required queue; no merge or closure was justified in this batch. #212 → #213 → #210 order remains; #214 is gated on real Acer measurements; #150/#152 remain parked.
+- **D:** Current main is `ffa3d174...`. Exact-SHA workflow result is recorded above. Main protection remains unavailable through this integration. `worklist.md` points to this checkpoint.
+
+**A–D remain incomplete. Stage E remains locked.**
