@@ -2031,3 +2031,37 @@ Exact-SHA push workflow lookup for current main `ffa3d174...` returned 1 workflo
 - **D:** Current main is `ffa3d174...`. Exact-SHA workflow result is recorded above. Main protection remains unavailable through this integration. `worklist.md` points to this checkpoint.
 
 **A–D remain incomplete. Stage E remains locked.**
+
+
+## Automation continuation — 2026-12-18
+
+**Live main SHA:** `5f68e500a6532836f0f9b8d42f7f8127ad856af5` (latest commit returned by repository-scoped commit search; default branch is `main`).
+
+### A — behind-only candidates, batch 3 (five branches)
+Compared each named branch against live `main` using GitHub compare:
+
+| Branch | Ahead | Behind | Result |
+|---|---:|---:|---|
+| `feat/phase-06-shieldbearer-brace` | 0 | 834 | Fully contained |
+| `feat/phase-06.4-faction-raids` | 0 | 780 | Fully contained |
+| `feat/phase-06.5-faction-warfare-stress` | 0 | 768 | Fully contained |
+| `feat/phase-07-conquest-objectives-mainline` | 0 | 884 | Fully contained |
+| `feat/phase-09-balance-performance-release-mainline` | 0 | 881 | Fully contained |
+
+The compare endpoint returned no unique commits or changed files for these five branches. The connector's compare response did not expose each branch tip SHA, so exact-tip workflow-run checks could not be performed; the workflow lookup cannot safely be substituted with the main SHA. A repository-wide PR search did not yield branch-head metadata sufficient to establish all historical/live references. These five remain **delete-candidates only**, not approved for deletion. No branch-delete operation is available in the connected GitHub tool inventory; do not emulate deletion with `update_ref`.
+
+### C — PR #212 revalidation
+
+- Current PR state: open, draft; mergeability reported `false`.
+- Head: `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c`; 27 commits, 14 changed files.
+- Latest recorded review remains `COMMENTED`, not `APPROVED`; it explicitly withholds visual acceptance pending normal-speed desktop evidence for melee sweep, shield brace and directional building fracture readability.
+- Exact-head workflow lookup returned seven successful runs: Godot CI #42742842633; Battlefield Combat Visual QA #42742842502; Building Visual QA #42742842653; Campaign Simulation QA #42742842817; Builder Reachability QA #42742842505; Autonomous Wave Diagnostic #42742842641; Role Sprite Visual QA #42742842469. These are successful historical exact-head runs, not proof of the outstanding human gameplay acceptance.
+- No merge attempted. #212 remains blocked by draft state, false mergeability, absent approval and missing normal-speed desktop acceptance.
+
+### D — current-main validation
+
+Godot CI run #49948922233 completed successfully for the requested live main SHA `5f68e500a6532836f0f9b8d42f7f8127ad856af5`. The worklist file was fetched; its opening section still points readers to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md` and warns that embedded branch counts are historical.
+
+### Outstanding limitations
+
+The available GitHub connector exposes no branch-delete operation and no branch-protection/ruleset write operation. Branch-tip SHA enumeration is also not exposed by the available branch-search/compare surface, preventing conclusive exact-tip workflow-reference checks for the behind-only candidates. No branches or PRs were deleted, merged, or closed. Main remains unprotected. A–D remain incomplete; Stage E remains locked.
