@@ -2065,3 +2065,33 @@ Godot CI run #49948922233 completed successfully for the requested live main SHA
 ### Outstanding limitations
 
 The available GitHub connector exposes no branch-delete operation and no branch-protection/ruleset write operation. Branch-tip SHA enumeration is also not exposed by the available branch-search/compare surface, preventing conclusive exact-tip workflow-reference checks for the behind-only candidates. No branches or PRs were deleted, merged, or closed. Main remains unprotected. A–D remain incomplete; Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-18 (live PR/base reconciliation)
+
+**Live main ref:** `88e7de13b1e926267a023155a77740632f244aa7`, re-read from `refs/heads/main`. Exact-SHA push-triggered Godot CI run [#50202178344](https://github.com/shimleabyte/hold-the-keep/actions/runs/50202178344) completed successfully on this SHA. This run validates the current main before this documentation append. The fetched open-PR collection still contains exactly #214, #213, #212, #210, #152 and #150; all six are draft.
+
+### C — current-base reconciliation for priority PRs
+
+Compared each current PR head against the exact live main SHA above (base=main, head=PR head). All three priority PRs are **diverged**, each 49 commits behind the current main baseline:
+
+| PR | Head SHA | Ahead | Behind | Changed paths relative to current main | Exact-head PR workflows returned | Review state |
+|---|---|---:|---:|---|---|---|
+| #212 | `6d0ce0f69c4775412f0c9dcbe55fc80bbc1a9d1c` | 27 | 49 | 14 paths, including `building.gd`, `combat_visual_feedback.gd`, `enemy_combat_lifecycle.gd`, `siege_engine_behavior.gd`, `villager.gd`, and combat tests | 7 successful historical runs (Godot CI + six visual/simulation/reachability workflows); these are on the unchanged Nov 19 head, not a current-main-synchronized head | COMMENTED, no approval |
+| #213 | `c336f7923e9b522898bd778f311c0382bf68d4d2` | 57 | 49 | 12 paths; overlaps #212 in `enemy_combat_lifecycle.gd`, `siege_engine_behavior.gd`, `building.gd`, `combat_visual_feedback.gd`, and combat tests; also changes FX layer and CI/test tooling | 4 successful historical runs (Godot CI, campaign simulation, pixel FX readability, building visual QA); exact current-base validation absent | Three COMMENTED reviews, no approval |
+| #210 | `c1c87dbb6b01dcfb9e3d7aae5c19d70db5ccd541` | 5 | 49 | 4 paths: `sprite_anim.gd`, `villager.gd`, `animation_motion.gd`, `shot_role_sprite_gameplay.gd` | 4 successful historical runs (Godot CI, campaign simulation, builder reachability, role sprite visual QA); exact current-base validation absent | COMMENTED, no approval |
+
+All three PR base SHAs still point to `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`, not current main. #212 and #213 have substantial shared production-file overlap; #210 overlaps the villager/animation surface. Although PR metadata currently reports mergeable=true, that does not remove the 49-commit base drift or establish exact-current-head acceptance. Do not merge or close any of these PRs. Reconcile #212's patch against current main first, then #213's shared FX/damage semantics, then #210's villager animation behavior. Require fresh exact-head Godot 4.7 and relevant rendered QA after synchronization.
+
+### D — worklist and baseline
+
+Fetched `worklist.md` from main. Its opening still links to this checkpoint and explicitly warns that embedded branch counts and SHAs are historical; the file also contains older implementation baseline claims and should be modernized after the cleanup audit is complete. Main protection/ruleset write operations remain unavailable in the connected GitHub tool inventory. No claim of protection is made.
+
+### Current disposition
+
+- **A:** Previous checkpoint recorded 15/43 candidates compared on older SHAs. This run did not refresh the candidate inventory; do not count those 15 as freshly reconciled against `88e7de1...`. No branch-delete operation is exposed, and no ref was altered to imitate deletion.
+- **B:** Diverged branch audit remains incomplete; no new branch was classified in this batch.
+- **C:** Six PRs remain open/draft. #212/#213/#210 are confirmed stale-base and overlapping as detailed above. #214 remains gated on actual Acer Aspire One A0756 measurements. #150/#152 remain parked for deferred Android work.
+- **D:** Exact-main Godot CI is green for `88e7de1...` before this documentation append. Main protection is not enabled. The appended checkpoint commit requires its own exact-SHA CI verification. `worklist.md` still points to this checkpoint.
+
+**A–D remain incomplete. Stage E remains locked.**
