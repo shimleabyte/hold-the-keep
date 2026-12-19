@@ -2095,3 +2095,44 @@ Fetched `worklist.md` from main. Its opening still links to this checkpoint and 
 - **D:** Exact-main Godot CI is green for `88e7de1...` before this documentation append. Main protection is not enabled. The appended checkpoint commit requires its own exact-SHA CI verification. `worklist.md` still points to this checkpoint.
 
 **A–D remain incomplete. Stage E remains locked.**
+
+
+
+## Autonomous cleanup refresh — 2026-12-19 (live main and PR disposition)
+
+**Live main ref:** `c0b7d1b7b733aaab8a27aaa464ba6da7492292f3`, read directly from `refs/heads/main`. The previous checkpoint's `88e7de1...` baseline is stale.
+
+### C — merged PR verification and remaining queue
+
+Two priority PRs have now landed on main:
+
+- **#212** merged 2026-12-18 04:17:07 UTC. Merge commit: `f4fa1f4f96a965940cbcaa66efab119252f68ce1`. Its merge is included in current main history. The PR's prior COMMENT review documented unresolved desktop visual acceptance, so the merge should not be interpreted as that human acceptance having occurred.
+- **#210** merged 2026-12-18 04:26:09 UTC. Merge commit equals current main SHA `c0b7d1b7b733aaab8a27aaa464ba6da7492292f3`.
+
+**#213 remains open and draft.** Its head is still `c336f7923e9b522898bd778f311c0382bf68d4d2`; compare against current main reports 57 commits ahead and 84 behind, with merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. Its current delta is 12 paths, including shared combat/damage files `enemy_combat_lifecycle.gd`, `siege_engine_behavior.gd`, `building.gd`, and `combat_visual_feedback.gd`, plus FX layer and QA tooling. No integration was attempted: it remains draft, has no approval evidence, and its old-base patch requires semantic reconciliation against the already-landed #212 changes plus exact-head Godot 4.7 and rendered QA.
+
+Remaining open PRs verified: #213, #214, #150 and #152. #214 remains hardware-gated on actual Acer Aspire One A0756 measurements. #150/#152 remain parked because Android is deferred. No PR was closed in this update.
+
+### D — exact current-main verification
+
+Exact-SHA push workflow lookup for `c0b7d1b7b733aaab8a27aaa464ba6da7492292f3` returned four completed successful runs:
+- Godot CI #50224643608
+- Battlefield Combat Visual QA #50224643649
+- Role Sprite Visual QA #50224643592
+- Campaign Simulation QA #50224643582
+
+The current main SHA is therefore green for those four workflows. The previous checkpoint's exact-main CI references are historical only.
+
+`worklist.md` was fetched from live main and continues to point to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+### A/B inventory refresh and blockers
+
+The live branch API returned 168 branches across pages 1 and 2 (including main), not the old 170-branch snapshot. Two exact duplicate-tip pairs remain visible in the live listing:
+- `feat/phase-09.3-late-act-reload-hardening` and `feat/phase-09.3-reload-acceptance` — identical tip `c8719082f95d362e62b8a04f5c3d9ca2959da2c4`.
+- `work/dev-h-frontier-rendered-repeatability` and `work/dev-h-frontier-rendered-repeatability-final` — identical tip `65f852d6d923066ad38d2eb360e7299b949f20ff`.
+
+The 43 behind-only candidates in the older inventory have not been re-compared as a complete set against `c0b7d1b...`; their historical containment claims are not current evidence. No candidate was deleted. The connected GitHub tool inventory exposes no genuine branch-delete operation. Do not imitate deletion with ref updates.
+
+The branch-protection read endpoint returned HTTP 403 `Resource not accessible by integration`; the connected tool inventory has no branch-protection/ruleset write operation. Main protection is not enabled or verified.
+
+**Current A–D status:** A incomplete (43 candidates need fresh ancestry/reference audit; genuine deletion unavailable); B incomplete (diverged inventory lacks full dispositions); C partially resolved (#212 and #210 merged, #213/#214/#150/#152 still open with stated gates); D partially resolved (current main workflows green and worklist pointer verified, but protection unavailable). **Do not mark A–D complete. Stage E remains locked.**
