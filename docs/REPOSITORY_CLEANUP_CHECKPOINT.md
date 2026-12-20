@@ -2136,3 +2136,48 @@ The 43 behind-only candidates in the older inventory have not been re-compared a
 The branch-protection read endpoint returned HTTP 403 `Resource not accessible by integration`; the connected tool inventory has no branch-protection/ruleset write operation. Main protection is not enabled or verified.
 
 **Current A–D status:** A incomplete (43 candidates need fresh ancestry/reference audit; genuine deletion unavailable); B incomplete (diverged inventory lacks full dispositions); C partially resolved (#212 and #210 merged, #213/#214/#150/#152 still open with stated gates); D partially resolved (current main workflows green and worklist pointer verified, but protection unavailable). **Do not mark A–D complete. Stage E remains locked.**
+
+
+
+## Autonomous cleanup refresh — 2026-12-20 (live inventory and exact-SHA checks)
+
+**Live main ref:** `69874ba680613d5d7282ffeab539346f3c7ce820`, verified from the live branch listing. The repository branch API returned 168 branch refs across two pages (100 + 68), including main. This replaces the 168-branch observation in the preceding run only if the refs are unchanged; branch names/tips were freshly read in this run.
+
+### D — exact current-main CI
+
+Push-triggered workflow lookup for exact main SHA `69874ba680613d5d7282ffeab539346f3c7ce820` returned Godot CI run [#50426878393](https://github.com/shimleabyte/hold-the-keep/actions/runs/50426878393), completed with conclusion `success`. No additional rendered workflow was returned for this exact SHA. Do not infer that prior-main rendered runs validate this newer commit.
+
+`worklist.md` was fetched from live main; its content still contains the authoritative checkpoint path: verified.
+
+### C — live PR queue and #213 audit
+
+The live open-PR collection now contains four entries, not six:
+- #213 — open/draft, head `c336f7923e9b522898bd778f311c0382bf68d4d2`.
+- #214 — open/draft, head `23f53abd0698e0ce482def8d9b8ce9c8e1913a8f`; remains gated on actual Acer Aspire One A0756 measurements.
+- #152 — open/draft; Android deferred.
+- #150 — open/draft; Android deferred.
+
+#212 and #210 are absent from the open queue; prior merge records remain as documented in the preceding section.
+
+Compared #213 head against exact current main `69874ba...`: 57 commits ahead, 85 behind; merge base remains `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. The current diff is 12 paths: `.github/workflows/fx-readability-qa.yml`, `.github/workflows/godot-ci.yml`, enemy combat lifecycle, siege behavior, building damage, combat feedback, FX layer, three regression/capture tests, and `tools/run_tests.sh`. Exact-head PR workflow lookup for `c336f792...` returned four successful runs: Godot CI #44462439033, Campaign Simulation QA #44462438998, Pixel FX Readability QA #44462439056, and Building Visual QA #44462439075. These validate the old PR head, not its integration with current main. Three reviews are COMMENTED, none is approval. The latest review specifies the combined damage-path semantics required with #212 and asks to retain both directional fracture and debris assertions. #213 remains **retain / reconcile**, not merge-ready. No changes were pushed.
+
+### B — duplicate-tip groups, bounded batch
+
+Both previously identified duplicate-tip groups still exist in the live branch listing, with identical tip SHAs within each pair. They are not behind-only relative to current main; both tips diverge:
+
+| Branch refs | Shared tip | Ahead / behind vs current main | Unique changed paths |
+|---|---|---:|---|
+| `feat/phase-09.3-late-act-reload-hardening`, `feat/phase-09.3-reload-acceptance` | `c8719082f95d362e62b8a04f5c3d9ca2959da2c4` | 6 / 794 | `tests/README.md`, `tests/campaign_reload_hardening.gd` |
+| `work/dev-h-frontier-rendered-repeatability`, `work/dev-h-frontier-rendered-repeatability-final` | `65f852d6d923066ad38d2eb360e7299b949f20ff` | 7 / 443 | `.github/workflows/rendered-world-qa.yml`, `tests/shot_frontier_seed_compare.gd` |
+
+The two refs in each pair are exact same-tip duplicates, but their shared tips are not contained in current main. The first pair has closed unmerged PR history #130/#132 on the same tip; the separate rendered-world workflow PR #138 merged from a different head SHA. No exact-tip push workflow runs were returned for either shared tip. Classify each same-tip pair as **retain pending duplicate-ref disposition**; do not delete one ref based on tip equality alone because PR/history and external reference review is incomplete. No patch integration performed.
+
+### A — behind-only candidates and deletion limitation
+
+The 43 recorded candidate names remain a historical list and were not all re-compared against `69874ba...` in this batch. No branch is newly deletion-approved. The live inventory and current PR heads were refreshed, but deployments, webhooks, and external consumers are not exhaustively enumerable from the exposed connector. The connected GitHub tool inventory still has no genuine branch-delete operation. Branch/ref updates are not deletion and were not used. No branch was deleted.
+
+### D — protection limitation
+
+The connected GitHub tool inventory exposes no branch-protection/ruleset write operation. The prior protection read returned HTTP 403 `Resource not accessible by integration`. Main protection is not enabled or claimed.
+
+**A–D remain incomplete.** #213 requires shared-path reconciliation and fresh integration validation; #214 and Android PRs retain their gates; behind-only candidates and diverged branches still need complete dispositions; genuine branch deletion and protection writes remain unavailable. Stage E remains locked.
