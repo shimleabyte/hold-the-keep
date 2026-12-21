@@ -2181,3 +2181,21 @@ The 43 recorded candidate names remain a historical list and were not all re-com
 The connected GitHub tool inventory exposes no branch-protection/ruleset write operation. The prior protection read returned HTTP 403 `Resource not accessible by integration`. Main protection is not enabled or claimed.
 
 **A–D remain incomplete.** #213 requires shared-path reconciliation and fresh integration validation; #214 and Android PRs retain their gates; behind-only candidates and diverged branches still need complete dispositions; genuine branch deletion and protection writes remain unavailable. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-21 (live main, priority PR and duplicate-tip batch)
+
+**Live main:** `ee87b78c1eb93a47fdaaab304c20aad82c786ac2`, verified from `refs/heads/main`. Live branch listing returned 168 refs across two pages (100 + 68). Exact-SHA push workflow lookup returned Godot CI run [#50564146688](https://github.com/shimleabyte/hold-the-keep/actions/runs/50564146688), completed successfully on this exact main SHA. No other exact-SHA rendered workflow was returned.
+
+**C — current open PR queue:** exactly #214, #213, #152 and #150; all remain draft. #212 and #210 remain merged as previously recorded. #213 head remains `c336f7923e9b522898bd778f311c0382bf68d4d2`, base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. Compared against current main: 57 ahead / 86 behind, merge base `d6a540...`, 12 changed paths (FX workflow, Godot CI workflow, enemy lifecycle, siege behavior, building damage, combat feedback, FX layer, three tests, test runner). PR metadata currently reports mergeability unknown; three submitted reviews are COMMENTED, none APPROVED. Review history explicitly documents a shared damage-path conflict with #212: siege impact routing, directional structure damage, and FX assertions require deliberate reconciliation. No merge or branch update performed. #214 remains gated on actual Acer Aspire One A0756 measurements; #150/#152 remain parked because Android is deferred.
+
+**B — bounded duplicate-tip refresh:** re-compared both previously recorded duplicate-tip groups against current main:
+- `feat/phase-09.3-late-act-reload-hardening` / `feat/phase-09.3-reload-acceptance`, shared tip `c8719082f95d362e62b8a04f5c3d9ca2959da2c4`: 6 ahead / 795 behind; merge base `af145dc2b54e70b26a80becdbbb4fcf84927d59f`; changed paths `tests/README.md`, `tests/campaign_reload_hardening.gd`.
+- `work/dev-h-frontier-rendered-repeatability` / `work/dev-h-frontier-rendered-repeatability-final`, shared tip `65f852d6d923066ad38d2eb360e7299b949f20ff`: 7 ahead / 444 behind; merge base `df80c3deae9a526d71c29faae1179f1a8e2eb03d`; changed paths `.github/workflows/rendered-world-qa.yml`, `tests/shot_frontier_seed_compare.gd`.
+Both pairs remain exact same-tip duplicate refs but diverge substantially from main. Classify as **retain pending history/reference disposition**; no deletion or integration is justified by tip equality alone.
+
+**A — blocker unchanged:** the 43 behind-only candidate names have not yet been exhaustively re-compared to `ee87b78...` with exact tips and live-reference checks. The connected GitHub tool inventory still exposes no genuine branch-delete operation. No ref update was used as a deletion substitute; no branch deleted. Workflow, PR, and deployment/external consumer reference checks remain incomplete.
+
+**D — blocker unchanged:** main's exact-SHA Godot CI is green as above; worklist pointer remains present. No branch-protection/ruleset write operation is exposed by the connected tool inventory; the earlier read endpoint returned HTTP 403 `Resource not accessible by integration`. Main protection is not enabled or claimed.
+
+**Status:** A–D incomplete. #213 remains retain/reconcile; #214 and Android PRs retain their documented gates; all branch dispositions and branch-protection requirements remain unresolved. Stage E remains locked.
