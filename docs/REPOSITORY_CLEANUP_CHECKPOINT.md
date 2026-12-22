@@ -2199,3 +2199,26 @@ Both pairs remain exact same-tip duplicate refs but diverge substantially from m
 **D — blocker unchanged:** main's exact-SHA Godot CI is green as above; worklist pointer remains present. No branch-protection/ruleset write operation is exposed by the connected tool inventory; the earlier read endpoint returned HTTP 403 `Resource not accessible by integration`. Main protection is not enabled or claimed.
 
 **Status:** A–D incomplete. #213 remains retain/reconcile; #214 and Android PRs retain their documented gates; all branch dispositions and branch-protection requirements remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-22 (current live state)
+
+**Live main SHA:** `40da0f54b85b9651267f17ac65b6e7cd500ada37`, verified from `refs/heads/main` and the live branch listing (168 refs across two pages, including main).
+
+### D — exact-SHA CI
+
+Push-triggered workflow lookup for exact main SHA `40da0f54b85b9651267f17ac65b6e7cd500ada37` returned Godot CI run [#50709139667](https://github.com/shimleabyte/hold-the-keep/actions/runs/50709139667), completed successfully. No other exact-SHA rendered workflow was returned. The live `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+### C — current PR queue and #213 gate
+
+The live open PR collection contains exactly #214, #213, #152 and #150; all are draft. #212 and #210 are no longer open and remain recorded as merged in the preceding sections. #213 remains at head `c336f7923e9b522898bd778f311c0382bf68d4d2`, targeting stale base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. GitHub currently reports mergeability `null` / `unknown`. Its 12 changed paths are: FX readability workflow, Godot CI workflow, enemy combat lifecycle, siege behavior, building damage, combat visual feedback, FX layer, three regression/capture tests, and `tools/run_tests.sh`. The three recorded reviews are all COMMENTED; none is approval. Exact-head PR workflow lookup returned four successful historical runs: Godot CI #44462439033, Campaign Simulation QA #44462438998, Pixel FX Readability QA #44462439056, and Building Visual QA #44462439075. These are on the PR head, not a current-main integration commit. Do not merge #213 until shared damage-path changes are reconciled with merged #212 and fresh exact-integration validation passes. #214 remains gated on actual Acer Aspire One A0756 measurements; #150/#152 remain parked because Android is deferred.
+
+### A/B — branch inventory and unresolved audit
+
+The live branch API returned 168 refs (100 + 68), including main. The 43 behind-only names remain a historical candidate list; their complete fresh ancestry and live-reference reconciliation against this main SHA was not completed in this run. No branch was deleted. The connected GitHub tool inventory exposes no genuine branch-delete operation; no ref update was used as a substitute. The two exact duplicate-tip groups remain recorded above and require complete PR/reference disposition before either duplicate ref can be classified for deletion. No broad diverged-branch batch was completed in this run; do not infer dispositions from old counts.
+
+### D — protection limitation
+
+The connected GitHub tool inventory exposes no branch-protection or ruleset write operation. The prior protection read returned HTTP 403 `Resource not accessible by integration`. Main protection is not enabled or claimed.
+
+**A–D remain incomplete.** The 43 candidate ancestry/reference audit, full diverged-branch dispositions, remaining PR gates, genuine branch deletion, and protection requirement remain unresolved. Stage E remains locked.
