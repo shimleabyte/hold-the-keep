@@ -2222,3 +2222,34 @@ The live branch API returned 168 refs (100 + 68), including main. The 43 behind-
 The connected GitHub tool inventory exposes no branch-protection or ruleset write operation. The prior protection read returned HTTP 403 `Resource not accessible by integration`. Main protection is not enabled or claimed.
 
 **A–D remain incomplete.** The 43 candidate ancestry/reference audit, full diverged-branch dispositions, remaining PR gates, genuine branch deletion, and protection requirement remain unresolved. Stage E remains locked.
+
+
+
+## Autonomous cleanup refresh — 2026-12-23 (live repository verification)
+
+**Live main SHA:** `e210dd9ae3cf628b11160f633a4776612fbadad3`, verified from `refs/heads/main`.
+
+### D — exact-main CI and protection
+
+Push-triggered workflow lookup for exact main SHA `e210dd9ae3cf628b11160f633a4776612fbadad3` returned Godot CI run [#50946368207](https://github.com/shimleabyte/hold-the-keep/actions/runs/50946368207), completed with conclusion `success`.
+
+The live `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`. The public rulesets read returned an empty array. The branch-protection read endpoint returned HTTP 403 `Resource not accessible by integration`. The connected GitHub tool inventory exposes no branch-protection/ruleset write operation. Main protection is therefore not enabled or verified.
+
+### C — live open PR queue
+
+The live open-PR API currently returns exactly four open PRs, all draft:
+
+- #213 — head `c336f7923e9b522898bd778f311c0382bf68d4d2`, base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`.
+- #214 — head `23f53abd0698e0ce482def8d9b8ce9c8e1913a8f`, still gated on actual Acer Aspire One A0756 measurements.
+- #152 — Android deferred; keep parked.
+- #150 — Android deferred; keep parked.
+
+#212 and #210 are absent from the open queue and remain previously recorded as merged. #213 still targets the stale base SHA above. No mergeability/review/validation evidence in this refresh justifies merging it; retain the documented shared combat/FX reconciliation gate. No PR was changed.
+
+### A/B — live branch inventory and audit limits
+
+The live branches API was refreshed across pages 1 and 2 (100 + 68 entries), confirming 168 branch refs including main. The recorded 43 behind-only candidate names were not individually re-compared for ancestry and live PR/workflow references in this run; no new deletion approvals are made. The connected tool inventory exposes no genuine GitHub branch-delete operation. No ref update was used to imitate deletion, and no branch was deleted.
+
+The two exact duplicate-tip groups and prior bounded diverged-branch samples remain as documented above. This run did not complete a new full unique-commit/patch-equivalence disposition batch for the remaining diverged refs; do not treat historical sample labels as a complete audit.
+
+**A–D remain incomplete.** A still lacks complete candidate-by-candidate ancestry/reference checks and genuine deletion capability. B still lacks full branch dispositions. C has four open PRs with documented gates. D has green exact-main Godot CI and a verified worklist pointer, but branch protection remains unavailable through the connected integration. Stage E remains locked.
