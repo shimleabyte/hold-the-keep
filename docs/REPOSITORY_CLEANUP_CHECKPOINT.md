@@ -2253,3 +2253,31 @@ The live branches API was refreshed across pages 1 and 2 (100 + 68 entries), con
 The two exact duplicate-tip groups and prior bounded diverged-branch samples remain as documented above. This run did not complete a new full unique-commit/patch-equivalence disposition batch for the remaining diverged refs; do not treat historical sample labels as a complete audit.
 
 **A–D remain incomplete.** A still lacks complete candidate-by-candidate ancestry/reference checks and genuine deletion capability. B still lacks full branch dispositions. C has four open PRs with documented gates. D has green exact-main Godot CI and a verified worklist pointer, but branch protection remains unavailable through the connected integration. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-24 (live main and bounded priority-branch audit)
+
+**Live main SHA:** `8cfa02515aeb90efd90999937bc5570b31f52b6a`, verified from `refs/heads/main`. Live branch inventory returned 168 refs across two pages (100 + 68). Exact-SHA push workflow lookup returned Godot CI run [#51223329097](https://github.com/shimleabyte/hold-the-keep/actions/runs/51223329097), completed successfully on this exact main SHA.
+
+### B — bounded branch comparison batch
+
+Re-compared the two known duplicate-tip groups and the two active feature PR heads against current main:
+
+- `feat/phase-09.3-late-act-reload-hardening` and `feat/phase-09.3-reload-acceptance`, shared tip `c8719082f95d362e62b8a04f5c3d9ca2959da2c4`: **6 ahead / 798 behind**, merge base `af145dc2b54e70b26a80becdbbb4fcf84927d59f`; changed paths `tests/README.md` and `tests/campaign_reload_hardening.gd`. Same-tip duplicates remain **retain pending PR/reference disposition**; neither is contained in main.
+- `work/dev-h-frontier-rendered-repeatability` and `work/dev-h-frontier-rendered-repeatability-final`, shared tip `65f852d6d923066ad38d2eb360e7299b949f20ff`: **7 ahead / 447 behind**, merge base `df80c3deae9a526d71c29faae1179f1a8e2eb03d`; changed paths `.github/workflows/rendered-world-qa.yml` and `tests/shot_frontier_seed_compare.gd`. Same-tip duplicates remain **retain pending PR/reference disposition**; neither is contained in main.
+- #213 head `c336f7923e9b522898bd778f311c0382bf68d4d2`: **57 ahead / 89 behind**, merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`, 12 changed paths (FX readability workflow, Godot CI workflow, enemy lifecycle, siege behavior, building damage, combat feedback, FX layer, three tests, test runner). PR remains draft; mergeability is unknown; three reviews are COMMENTED, none APPROVED. Its four exact-head workflow runs (#44462439033, #44462438998, #44462439056, #44462439075) are successful but historical and do not validate integration with current main. Classify **retain / reconcile**, not integrate.
+- #214 head `23f53abd0698e0ce482def8d9b8ce9c8e1913a8f`: **3 ahead / 89 behind**, merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`; one added path `tools/hardware_acceptance_probe.gd`. Its exact-head Godot CI run #43168403680 is successful but does not provide the required actual Acer Aspire One A0756 measurements. Classify **retain / hardware-gated**.
+
+### A — deletion and candidate reconciliation
+
+The 43 recorded behind-only candidate names have still not been individually re-compared for containment and all live references. The connected tool inventory exposes no genuine branch-delete operation; only branch search/read and branch creation are available, not deletion. No ref update was used as a substitute. No branch was deleted. Workflow and PR references can be checked through exposed APIs, but external consumers/deployments are not exhaustively enumerable; do not approve deletion without that evidence.
+
+### C — live PR queue
+
+The live open queue remains #213, #214, #152 and #150. #213 remains draft and blocked on shared damage-path reconciliation plus fresh integration validation. #214 remains draft pending actual hardware measurements. #150/#152 remain parked because Android is deferred. No PR state was changed.
+
+### D — baseline and protection
+
+Exact-main Godot CI is green on `8cfa025...` (run #51223329097). `worklist.md` still points to this authoritative checkpoint. Public rulesets read returned an empty array; branch-protection read returned HTTP 403 `Resource not accessible by integration`. No branch-protection/ruleset write operation is exposed by the connected GitHub tool inventory. Protection is not enabled or claimed.
+
+**A–D remain incomplete.** The 43 candidate reference/ancestry checks, complete diverged-branch dispositions, #213 reconciliation, #214 hardware gate, Android PR disposition, genuine branch deletion and protection requirements remain unresolved. Stage E remains locked.
