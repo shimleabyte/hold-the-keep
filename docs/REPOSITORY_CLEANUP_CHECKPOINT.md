@@ -2281,3 +2281,40 @@ The live open queue remains #213, #214, #152 and #150. #213 remains draft and bl
 Exact-main Godot CI is green on `8cfa025...` (run #51223329097). `worklist.md` still points to this authoritative checkpoint. Public rulesets read returned an empty array; branch-protection read returned HTTP 403 `Resource not accessible by integration`. No branch-protection/ruleset write operation is exposed by the connected GitHub tool inventory. Protection is not enabled or claimed.
 
 **A–D remain incomplete.** The 43 candidate reference/ancestry checks, complete diverged-branch dispositions, #213 reconciliation, #214 hardware gate, Android PR disposition, genuine branch deletion and protection requirements remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-25 (live main and #213 integration gate)
+
+**Live main SHA:** `740e569ef29fcbe0e0b426dffab0d642ceee8796`, verified from `refs/heads/main`. This differs from the latest main SHA recorded in the preceding checkpoint section (`8cfa025...`); this run treats the live ref as authoritative. Live branch API returned 168 refs across pages 1 and 2 (100 + 68). Exact-SHA push workflow lookup for `740e569...` returned Godot CI run [#51479238901](https://github.com/shimleabyte/hold-the-keep/actions/runs/51479238901), completed successfully.
+
+### C — #213 current integration gate
+
+Live open PR collection returned exactly #214, #213, #152 and #150. All four are draft. #212 and #210 are absent from the open queue and remain recorded as merged.
+
+PR #213 exact head remains `c336f7923e9b522898bd778f311c0382bf68d4d2`; it targets the stale base SHA `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. Comparing that head against current live main `740e569...` returns **57 ahead / 90 behind**, merge base `d6a540...`, status diverged. GitHub PR metadata reports `mergeable=false`, `mergeable_state=dirty`. All three submitted reviews are COMMENTED; none is an approval. Exact-head workflow lookup returns four successful historical runs: Godot CI #44462439033, Campaign Simulation QA #44462438998, Pixel FX Readability QA #44462439056, Building Visual QA #44462439075. These runs are on the PR head and do not validate a reconciled integration against current main.
+
+The 12 changed paths are:
+- `.github/workflows/fx-readability-qa.yml` (added)
+- `.github/workflows/godot-ci.yml`
+- `scripts/behaviors/enemies/enemy_combat_lifecycle.gd`
+- `scripts/behaviors/siege_engine_behavior.gd`
+- `scripts/entities/building.gd`
+- `scripts/entities/combat_visual_feedback.gd`
+- `scripts/entities/fx_layer.gd`
+- `tests/combat_visual_feedback.gd`
+- `tests/fx_layer.gd` (added)
+- `tests/shot_fx_readability.gd` (added)
+- `tests/siege_engine_behavior.gd`
+- `tools/run_tests.sh`
+
+Disposition: **retain / reconcile**, not integrate. The branch is dirty against live main, has shared combat/damage-path overlap, and lacks current-main integration validation. No merge or branch mutation performed. #214 remains hardware-gated pending actual Acer Aspire One A0756 measurements. #150/#152 remain parked because Android is deferred.
+
+### A/B — branch inventory and bounded audit status
+
+The live branch inventory is 168 refs. This run did not individually compare the 43 historical behind-only candidate tips or exhaustively audit all diverged refs. No new branch disposition is approved from inventory alone. Existing duplicate-tip pairs remain unresolved and are not deletion-approved. The connected GitHub tool inventory exposes no genuine branch-delete operation; branch ref updates are not deletion and were not used. No branch was deleted.
+
+### D — baseline and protection
+
+The exact live-main Godot CI result is run #51479238901, successful on `740e569...`. The live `worklist.md` continues to point to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`. The rulesets read returned an empty array. The branch-protection read returned HTTP 403 `Resource not accessible by integration`. No branch-protection/ruleset write operation is exposed by the connected GitHub tool inventory. Protection is not enabled or claimed.
+
+**A–D remain incomplete.** The behind-only candidate ancestry/reference audit, full diverged-branch dispositions, remaining PR gates, genuine branch deletion and branch-protection requirements remain unresolved. Stage E remains locked.
