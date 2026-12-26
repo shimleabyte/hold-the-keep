@@ -2318,3 +2318,24 @@ The live branch inventory is 168 refs. This run did not individually compare the
 The exact live-main Godot CI result is run #51479238901, successful on `740e569...`. The live `worklist.md` continues to point to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`. The rulesets read returned an empty array. The branch-protection read returned HTTP 403 `Resource not accessible by integration`. No branch-protection/ruleset write operation is exposed by the connected GitHub tool inventory. Protection is not enabled or claimed.
 
 **A–D remain incomplete.** The behind-only candidate ancestry/reference audit, full diverged-branch dispositions, remaining PR gates, genuine branch deletion and branch-protection requirements remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-26 (live main and PR reconciliation)
+
+**Live main SHA:** `2575619da02cd41831e7a764b016e46ad457a982`, verified from `refs/heads/main`. This supersedes the preceding checkpoint's recorded main SHA. Push-triggered Godot 4.7 CI lookup for this exact SHA returned successful run [#51704574473](https://github.com/shimleabyte/hold-the-keep/actions/runs/51704574473).
+
+### A/B — refreshed inventory and priority comparison
+
+The live branch API returned **168 refs** across pages 1 and 2 (100 + 68). The 43 historical behind-only candidates were not individually reconciled for ancestry and PR/workflow/other live references in this run; no deletion approval is made. The connected GitHub tool inventory exposes branch/ref reads and ref updates, but no genuine branch-delete operation. No ref update was used to imitate deletion; no branch was deleted. Full diverged-branch dispositions remain incomplete.
+
+Compared #213 head `c336f7923e9b522898bd778f311c0382bf68d4d2` against this live main: **57 ahead / 91 behind**, merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`, status diverged, 12 changed paths. Current PR metadata reports `mergeable=null` and `mergeable_state=unknown`; it remains draft and targets the stale base SHA. Its historical exact-head workflow passes do not validate integration with current main. Disposition remains **retain / reconcile**, not integrate.
+
+### C — current open PR queue
+
+The live API returns four open draft PRs: #213, #214, #152 and #150. #212 and #210 are absent from the open queue (previously recorded as merged). #214 remains gated on actual Acer Aspire One A0756 measurements; #150/#152 remain parked because Android is deferred. No PR was changed.
+
+### D — current baseline
+
+Godot 4.7 CI is successful on exact main SHA `2575619...` (run #51704574473). `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`. The connected tool inventory exposes no branch-protection/ruleset write operation; prior protection read returned HTTP 403 `Resource not accessible by integration`. Protection is not enabled or claimed.
+
+**A–D remain incomplete.** The 43 candidate ancestry/reference checks, full diverged-branch dispositions, #213 integration gate, #214 hardware gate, Android PR disposition, genuine branch deletion, and branch-protection requirement remain unresolved. Stage E remains locked.
