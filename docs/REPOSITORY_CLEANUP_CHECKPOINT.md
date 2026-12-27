@@ -2339,3 +2339,24 @@ The live API returns four open draft PRs: #213, #214, #152 and #150. #212 and #2
 Godot 4.7 CI is successful on exact main SHA `2575619...` (run #51704574473). `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`. The connected tool inventory exposes no branch-protection/ruleset write operation; prior protection read returned HTTP 403 `Resource not accessible by integration`. Protection is not enabled or claimed.
 
 **A–D remain incomplete.** The 43 candidate ancestry/reference checks, full diverged-branch dispositions, #213 integration gate, #214 hardware gate, Android PR disposition, genuine branch deletion, and branch-protection requirement remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-27 (exact-main CI and live inventory)
+
+**Live main SHA:** `1058f866fc155f748546753450d12eb7d37e5abe`, verified from `refs/heads/main`. The live Actions run list confirms exact-SHA Godot CI run [#51876134299](https://github.com/shimleabyte/hold-the-keep/actions/runs/51876134299), completed successfully on 2026-12-26T01:15:14Z. This resolves the prior run's pending exact-SHA CI check for this main commit.
+
+### A/B — refreshed refs and audit boundary
+
+The live branch API returned **168 refs** across pages 1 and 2 (100 + 68). This run did not individually compare the 43 historical behind-only candidate tips for ancestry and PR/workflow/other references, and did not complete the full diverged-branch patch-equivalence audit. No branch disposition is inferred from the inventory alone. The connected GitHub tool inventory still exposes no genuine branch-delete operation; `update_ref` is not deletion and was not used. No branch was deleted.
+
+### C — live PR queue and #213
+
+The live open PR collection contains #214, #213, #152 and #150; all four remain draft. #212 and #210 are absent from the open queue and remain recorded as merged. PR #213 remains at head `c336f7923e9b522898bd778f311c0382bf68d4d2`, base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`, with 12 changed paths, three COMMENTED reviews and mergeability `null` / state `unknown`. No PR state changed. Its historical exact-head checks do not establish current-main integration. Retain/reconcile remains the disposition.
+
+#214 remains draft pending actual Acer Aspire One A0756 measurements. #150 and #152 remain parked because Android is deferred.
+
+### D — protection and worklist
+
+The live branch inventory reports 168 refs; branch-protection read again returns HTTP 403 `Resource not accessible by integration`. Rulesets read is unavailable/empty for this connection, and the connected tool inventory exposes no branch-protection/ruleset write operation. Protection is not enabled or claimed. `worklist.md` still contains the pointer to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+**A–D remain incomplete.** Exact-main CI is now verified for `1058f866...`, but the 43 candidate ancestry/reference checks, complete diverged-branch dispositions, #213 integration gate, #214 hardware gate, Android PR disposition, genuine branch deletion and branch-protection requirement remain unresolved. Stage E remains locked.
