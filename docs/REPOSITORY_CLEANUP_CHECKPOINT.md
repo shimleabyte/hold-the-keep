@@ -2360,3 +2360,35 @@ The live open PR collection contains #214, #213, #152 and #150; all four remain 
 The live branch inventory reports 168 refs; branch-protection read again returns HTTP 403 `Resource not accessible by integration`. Rulesets read is unavailable/empty for this connection, and the connected tool inventory exposes no branch-protection/ruleset write operation. Protection is not enabled or claimed. `worklist.md` still contains the pointer to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
 
 **A–D remain incomplete.** Exact-main CI is now verified for `1058f866...`, but the 43 candidate ancestry/reference checks, complete diverged-branch dispositions, #213 integration gate, #214 hardware gate, Android PR disposition, genuine branch deletion and branch-protection requirement remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-28 (live state and behind-only batch 1/5)
+
+**Live main SHA:** `1f4ea5ea238934b629a8717482606f1b481b6797`, verified from `refs/heads/main`. Exact-main Godot CI run [#52039179980](https://github.com/shimleabyte/hold-the-keep/actions/runs/52039179980) completed successfully on 2026-12-27T01:43:17Z.
+
+### A — first ten behind-only candidates rechecked
+
+Live branch inventory remains **168 refs** (100 on page 1, 68 on page 2). Compared these ten recorded candidates against current main using GitHub's commit comparison endpoint; all have zero commits ahead and are therefore fully contained in main:
+
+| Branch | Tip | Behind | Latest branch workflow lookup |
+|---|---|---:|---|
+| `art/faction-equipment-silhouette-pass` | `cf4d6933` | 111 | Run #42563412903 completed success |
+| `combat/player-skills-enemy-ai` | `ec2a41bd` | 1184 | No run returned |
+| `docs/update-phase-11-integration-status` | `d5c2fe32` | 261 | No run returned |
+| `feat/blacksmith-forge` | `e74a90a8` | 581 | Run #41672803448 completed success |
+| `feat/character-animation-pass` | `4b569901` | 1092 | No run returned |
+| `feat/frontier-world-generation-mainline` | `ba33b833` | 998 | Run #41295196858 completed success |
+| `feat/healer-infirmary` | `7dc6ebf3` | 598 | Run #41646555563 completed success |
+| `feat/hunter-hunting-lodge` | `5ee139f0` | 731 | Run #41638014261 completed success |
+| `feat/multi-stronghold-campaign` | `aa52e91a` | 991 | Run #41295675865 completed success |
+| `feat/phase-05-resource-worksites` | `8590955d` | 964 | Run #41298620629 completed success |
+
+The live open PR list contains only #214, #213, #152 and #150; none uses these ten branch names as its head. Workflow lookups above are historical latest-run lookups, not evidence of an active run. This batch is **ancestry-confirmed contained**, but not yet approved for deletion: other live references and full candidate list reconciliation remain outstanding.
+
+### Live PR and protection refresh
+
+Open PRs remain #214, #213, #152 and #150, all draft. #213 head remains `c336f7923e9b522898bd778f311c0382bf68d4d2`, based on old base SHA `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`; no integration merge was attempted. #214 remains gated on real Acer Aspire One A0756 measurements; Android #150/#152 remain parked.
+
+The connected GitHub tool inventory has no branch-delete action and its fetch operation is GET-only. No genuine DELETE request is available; no ref update was used as a substitute. Branch-protection read remains subject to the previously recorded HTTP 403 integration permission restriction; no write action is exposed. Protection is not enabled or claimed.
+
+**A–D remain incomplete.** Only 10 of the 43 behind-only candidates have had ancestry and workflow lookups refreshed in this run. Remaining candidates, other live-reference checks, all diverged-branch dispositions, PR gates and branch protection remain unresolved. Stage E remains locked.
