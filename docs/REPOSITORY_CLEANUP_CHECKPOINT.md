@@ -2392,3 +2392,38 @@ Open PRs remain #214, #213, #152 and #150, all draft. #213 head remains `c336f79
 The connected GitHub tool inventory has no branch-delete action and its fetch operation is GET-only. No genuine DELETE request is available; no ref update was used as a substitute. Branch-protection read remains subject to the previously recorded HTTP 403 integration permission restriction; no write action is exposed. Protection is not enabled or claimed.
 
 **A–D remain incomplete.** Only 10 of the 43 behind-only candidates have had ancestry and workflow lookups refreshed in this run. Remaining candidates, other live-reference checks, all diverged-branch dispositions, PR gates and branch protection remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-29 (live baseline and behind-only batch 2)
+
+**Live main SHA before this checkpoint update:** `48c20bfb6e42e2a04c38fb44f53a2e3eab3ce717`. The branch ref is verified live and currently reports `protected: false`. Exact-main Godot CI push run [#52203667598](https://github.com/shimleabyte/hold-the-keep/actions/runs/52203667598) completed successfully (`conclusion: success`) on this exact SHA.
+
+**Live branch inventory:** 168 refs, retrieved in two pages (100 + 68). This is a refreshed inventory, not the older 170-ref baseline.
+
+### A — next nine recorded candidates rechecked
+
+Compared each tip against live `main`. All nine have `ahead_by: 0` and are fully contained. Push-event workflow lookup returned no run records for these nine tips:
+
+| Branch | Tip | Behind | Push workflow lookup |
+|---|---|---:|---|
+| `feat/phase-06-factions-territorial-ai-rebased` | `38f6d19dcad0fdb91b206924a75f746f3eccf138` | 933 | None returned |
+| `feat/phase-06-shieldbearer-brace` | `639996f9bfa1ae939891bc44afd5266148a9ef07` | 880 | None returned |
+| `feat/phase-06.4-faction-raids` | `323fe74969a6c202cf84a0117de62369e19620f9` | 826 | None returned |
+| `feat/phase-06.5-faction-warfare-stress` | `a1bf45b85498acb1b74b3857d7753d25fb6fc3a0` | 814 | None returned |
+| `feat/phase-07-conquest-objectives-mainline` | `131e116a3330e0e01af26298ff8529157e335391` | 930 | None returned |
+| `feat/phase-09-balance-performance-release-mainline` | `cb7d07a31d3a78b06f46b584bfd9b5d2019683e7` | 927 | None returned |
+| `feat/phase-10-adaptive-viewport-mainline` | `c315002c01ace530a85948e86183d180cf560755` | 924 | None returned |
+| `feat/regional-control-roads-mainline` | `1cda66041cfd9efc81ce26efcbe2448f7d5d1b21` | 1000 | None returned |
+| `feat/responsive-resolution-visual-pass` | `efa34eb0dd61d7b1b50647a96996ed9a4179b3bb` | 1104 | None returned |
+
+A further candidate, `feat/rival-local-depots-road-delivery`, was also rechecked: tip `04c76d6c8bd4a881c8139a1de6c5c798a383ed8e`, zero commits ahead / 125 behind. Its push-event lookup returned five historical successful workflows (Autonomous Wave Diagnostic #130, Role Sprite Visual QA #158, Rival Workforce Rendered QA #39, Campaign Simulation QA #499, Godot CI #1340); these are completed runs, not active runs.
+
+This batch brings ancestry-confirmed candidates to 20 of 43 (the previous ten plus these ten). Ancestry containment alone is not deletion approval. The remaining candidates and other live references still require checks. The open PR search still returns #213, #214, #150 and #152, all open drafts; no PR was changed.
+
+### D — exact protection state and blockers
+
+The live `main` branch API explicitly reports `protected: false`. The repository metadata reports admin permission for the connected account, but the connected GitHub tool surface exposes no branch-delete action and its generic fetch operation is GET-only. It also exposes no branch-protection/ruleset write operation. Therefore no branch deletion or protection change was attempted. No ref update was used to imitate deletion.
+
+`worklist.md` continues to point to this authoritative checkpoint.
+
+**A–D remain incomplete.** Twenty of 43 candidate tips are ancestry-confirmed, but none is approved for deletion; 23 candidates remain unchecked, reference checks remain incomplete, diverged-branch dispositions remain incomplete, PR gates remain unresolved, and main protection is explicitly disabled. Stage E remains locked.
