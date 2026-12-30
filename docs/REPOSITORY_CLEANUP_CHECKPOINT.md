@@ -2427,3 +2427,42 @@ The live `main` branch API explicitly reports `protected: false`. The repository
 `worklist.md` continues to point to this authoritative checkpoint.
 
 **A–D remain incomplete.** Twenty of 43 candidate tips are ancestry-confirmed, but none is approved for deletion; 23 candidates remain unchecked, reference checks remain incomplete, diverged-branch dispositions remain incomplete, PR gates remain unresolved, and main protection is explicitly disabled. Stage E remains locked.
+
+
+
+## Autonomous cleanup refresh — 2026-12-30 (live baseline and behind-only batch 3)
+
+**Live main SHA:** `56fc5e1d57b1214df9b9b862fae913c2a19f6261`, independently refreshed from `refs/heads/main`. The live main branch API reports `protected: false`. Exact-main push workflow lookup returned Godot CI run [#52423837712](https://github.com/shimleabyte/hold-the-keep/actions/runs/52423837712), completed successfully on this exact SHA.
+
+**Live branch inventory:** 168 refs, refreshed from two branch-list pages (100 + 68). This supersedes all earlier branch counts/SHA snapshots for current-state decisions.
+
+### A — five more recorded behind-only candidates checked
+
+Compared these five live branch tips with current `main` using GitHub's commit comparison endpoint. All returned `ahead_by: 0`; each tip is fully contained in main:
+
+| Branch | Tip | Behind | Push workflow lookup |
+|---|---|---:|---|
+| `feat/scout-specialist` | `6d92bb21e5ca4dcffe8db292bfe17f84020cd6ce` | 661 | No run returned |
+| `feat/strategic-map-stage-hud` | `656b049f5cb38137e5edefd8895bfc4bb6823025` | 1143 | No run returned |
+| `feat/workplaces-and-specialist-jobs` | `8252ffec6289fd925819603aa98f3a2f80fce691` | 994 | No run returned |
+| `fix/ci-regression-test-timeouts` | `bf92f2acbcd051cac5aae4bc28d1701de2c88d08` | 1045 | Historical Godot CI run #41289685804 completed failure |
+| `fix/hud-discovered-type` | `8620a2de038bf6db5857e7f313377eae727edff7` | 1184 | No run returned |
+
+The refreshed open-PR collection contains #214, #213, #152 and #150; none has one of these five branch names as its head. This is only a check against currently open PR heads and push-event workflow lookup; it does not prove absence of every other live reference. The historical failed workflow on `fix/ci-regression-test-timeouts` is not an active run, but it is retained as historical evidence.
+
+The running ancestry-confirmed total is now **25 of 43** (20 previously recorded plus these five). These branches are not deletion-approved. No branch was deleted.
+
+### C — PR state refreshed
+
+The live PR fetch confirms:
+- #212 is closed and merged at `f4fa1f4f96a965940cbcaa66efab119252f68ce1` (2026-12-18T04:17:07Z).
+- #210 is closed and merged at `c0b7d1b7b733aaab8a27aaa464ba6da7492292f3` (2026-12-18T04:26:09Z).
+- #213 remains open/draft, head `c336f7923e9b522898bd778f311c0382bf68d4d2`, 57 commits, 12 changed files, mergeable=false, base SHA `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. It is based on a stale base and conflicts with current main. No merge was attempted; disposition remains retain/reconcile.
+- #214 remains open/draft pending actual Acer Aspire One A0756 measurements.
+- #150 and #152 remain open/draft and parked because Android is deferred.
+
+### D — protection and worklist
+
+The live main branch endpoint explicitly reports `protected: false`; rulesets GET returned an empty array. The connected GitHub tool surface provides only GET for repository/ruleset/branch-protection reads and exposes no genuine branch-delete or branch-protection/ruleset write operation. The tool inventory contains no DELETE branch/ref action. No forced ref update or other deletion substitute was attempted. `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+**A–D remain incomplete.** Twenty-five of 43 behind-only tips are ancestry-confirmed, but full live-reference checks and genuine deletion remain unresolved; 18 candidates remain unchecked. The full diverged-branch disposition audit remains incomplete. #213 reconciliation, #214 hardware measurements, Android PR dispositions, and branch protection remain unresolved. Stage E remains locked.
