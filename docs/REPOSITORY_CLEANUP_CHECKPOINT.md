@@ -2466,3 +2466,52 @@ The live PR fetch confirms:
 The live main branch endpoint explicitly reports `protected: false`; rulesets GET returned an empty array. The connected GitHub tool surface provides only GET for repository/ruleset/branch-protection reads and exposes no genuine branch-delete or branch-protection/ruleset write operation. The tool inventory contains no DELETE branch/ref action. No forced ref update or other deletion substitute was attempted. `worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
 
 **A–D remain incomplete.** Twenty-five of 43 behind-only tips are ancestry-confirmed, but full live-reference checks and genuine deletion remain unresolved; 18 candidates remain unchecked. The full diverged-branch disposition audit remains incomplete. #213 reconciliation, #214 hardware measurements, Android PR dispositions, and branch protection remain unresolved. Stage E remains locked.
+
+
+## Autonomous cleanup refresh — 2026-12-31 (live baseline and behind-only batch 4)
+
+**Live main SHA before this documentation update:** `b26f4315ffd76cdb39bbac57b5d12ce4fb5cab86`, refreshed from `refs/heads/main`. The branch listing reports `protected: false`. Exact-main push workflow lookup returned Godot CI run [#52652347430](https://github.com/shimleabyte/hold-the-keep/actions/runs/52652347430), completed successfully on this exact SHA.
+
+**Live branch inventory:** 168 refs, refreshed across two pages (100 + 68). This is the current inventory for this run.
+
+### A — five additional behind-only candidates checked
+
+Compared these five branch tips against live main. Each returned `ahead_by: 0`, so every tip is fully contained in main. Queried push-event workflow runs and commit-associated PRs:
+
+| Branch | Tip | Behind | Push workflow evidence | Associated PR history |
+|---|---|---:|---|---|
+| `fix/rival-worker-cargo-conservation` | `a9c5319f` | 204 | Godot CI #42425775374 completed success | None returned |
+| `integrate/data-db-validation-mainline` | `1c3cbde5` | 554 | No run returned | #71 closed/merged 2026-11-03; merge `92de6af2` |
+| `overhaul/territory-expansion` | `56cf47d0` | 0 | No run returned | #1 closed/merged 2026-11-01; merge `a5183ff9` |
+| `qa/desktop-export-acceptance` | `1bf73137` | 318 | Godot CI #42114721656 completed success | None returned |
+| `qa/headed-mode-source-export` | `18588850` | 121 | Godot CI #42553213921 completed failure | None returned |
+
+The workflow records returned are completed historical runs, not active runs. Commit-associated PR lookups returned only the two closed/merged PRs listed above; the live open-PR collection remains #214, #213, #152 and #150, none headed by these five branches. This verifies ancestry, current open-PR absence, and the returned push-run state for this batch. It does not prove absence of every conceivable external reference. These branches remain **ancestry-confirmed / not deletion-approved**. No branch was deleted.
+
+The ancestry-confirmed total is now **30 of 43**. Thirteen recorded candidates remain unchecked.
+
+### C — current #213 gate refreshed
+
+PR #213 remains open and draft at head `c336f7923e9b522898bd778f311c0382bf68d4d2`, with 57 commits and 12 changed files. Live PR metadata reports `mergeable=false`. Its base SHA remains the old `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. The exact changed-file list remains:
+- `.github/workflows/fx-readability-qa.yml`
+- `.github/workflows/godot-ci.yml`
+- `scripts/behaviors/enemies/enemy_combat_lifecycle.gd`
+- `scripts/behaviors/siege_engine_behavior.gd`
+- `scripts/entities/building.gd`
+- `scripts/entities/combat_visual_feedback.gd`
+- `scripts/entities/fx_layer.gd`
+- `tests/combat_visual_feedback.gd`
+- `tests/fx_layer.gd`
+- `tests/shot_fx_readability.gd`
+- `tests/siege_engine_behavior.gd`
+- `tools/run_tests.sh`
+
+Three reviews are all COMMENTED, not approvals. The review history explicitly documents the shared `building.gd` / siege damage-path overlap with #212 and the required single-damage integration: `take_damage_from()` must derive source direction, preserve the fracture state, and pass direction into the debris overload; both siege paths should prefer it with the one-argument fallback retained. Historical exact-head runs #44462439033 (Godot CI), #44462438998 (Campaign Simulation QA), #44462439056 (Pixel FX Readability QA), and #44462439075 (Building Visual QA) all completed successfully on the PR head. They do not validate reconciliation against current main. No merge attempted; retain/reconcile remains the disposition.
+
+The live open PR collection still contains #214, #213, #152 and #150. #212 and #210 remain closed/merged. #214 remains hardware-gated pending actual Acer Aspire One A0756 measurements. #150 and #152 remain parked because Android is deferred.
+
+### D — current protection state
+
+The live main branch record reports `protected: false`; rulesets GET returned an empty array. Branch-protection GET returned HTTP 403 `Resource not accessible by integration`. The connected GitHub tool surface exposes no branch-delete action and no branch-protection/ruleset write action; generic fetch is GET-only. No deletion or protection mutation was attempted. `worklist.md` continues to point to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+**A–D remain incomplete.** Thirty of 43 candidate tips are ancestry-confirmed, but full reference reconciliation and genuine branch deletion remain unresolved; 13 candidates remain unchecked. Diverged-branch dispositions, #213 integration, #214 hardware evidence, Android PR disposition, and main protection remain unresolved. Stage E remains locked.
