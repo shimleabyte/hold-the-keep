@@ -2515,3 +2515,37 @@ The live open PR collection still contains #214, #213, #152 and #150. #212 and #
 The live main branch record reports `protected: false`; rulesets GET returned an empty array. Branch-protection GET returned HTTP 403 `Resource not accessible by integration`. The connected GitHub tool surface exposes no branch-delete action and no branch-protection/ruleset write action; generic fetch is GET-only. No deletion or protection mutation was attempted. `worklist.md` continues to point to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
 
 **A–D remain incomplete.** Thirty of 43 candidate tips are ancestry-confirmed, but full reference reconciliation and genuine branch deletion remain unresolved; 13 candidates remain unchecked. Diverged-branch dispositions, #213 integration, #214 hardware evidence, Android PR disposition, and main protection remain unresolved. Stage E remains locked.
+
+## Automation continuation — 2027-01-01
+
+Live repository state was refreshed before this update.
+
+- Branch inventory: 168 branches across two pages.
+- Current comparison main SHA: `f6135b7a9becd6bacaa446766c7c6b65ad515824`.
+- Exact-main Godot 4.7 push workflow: run [#52880507484](https://github.com/shimleabyte/hold-the-keep/actions/runs/52880507484), completed successfully.
+- Current open PR search returned four open PRs: #213, #214, #150 and #152. #212 and #210 are not open; the existing checkpoint records their merged disposition.
+- `worklist.md` still links to this authoritative checkpoint. Its older inventory text remains explicitly historical.
+
+### A — additional behind-only batch (five)
+
+Compared each branch against live `main`; all five are fully contained (zero unique commits):
+
+| Branch | Ahead | Behind | Tip SHA | Push workflow lookup |
+|---|---:|---:|---|---|
+| `work/dev-b-faction-ai-components` | 0 | 561 | `e8a7dfa240a634947d884489e69271cfc6b8eacb` | No runs returned |
+| `work/dev-c-autonomous-wave-diagnostic-integrated` | 0 | 452 | `6bce640a5708aa342bdf43d80f4924f47fdcbc6e` | Historical successful run #41944455077 |
+| `work/dev-c-campaign-simulation` | 0 | 560 | `cec36b62ce376c96d88f665be2295d072e696227` | No runs returned |
+| `work/dev-d-supply-network-decomposition` | 0 | 542 | `9615e818ace3f785e902fd44200a14736848e80c` | No runs returned |
+| `work/dev-e-save-validator-mainline` | 0 | 522 | `b1b8cd952c99643aa22c31ae946c0300ad5fa5e4` | No runs returned |
+
+The only returned workflow for these tips is completed historical run #41944455077; it is not active. None is a head of the four currently open PRs. This batch is ancestry-confirmed, not deletion-approved: the available branch search and workflow lookup do not establish absence of every possible external/live reference. No branch was deleted.
+
+### C — PR #213 current reconciliation evidence
+
+Live PR fetch still reports #213 open and draft, `mergeable=false`, head `c336f7923e9b522898bd778f311c0382bf68d4d2`, base `main` at stale recorded base SHA `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`. The three recorded reviews are COMMENTED, not approvals. Review history confirms the shared damage-path conflict with #212 in `siege_engine_behavior.gd`, `building.gd`, and `tests/siege_engine_behavior.gd`; it specifies a single damage application and preservation of both fracture and debris assertions. No merge attempted. The PR remains retained pending deliberate reconciliation and exact-head Godot 4.7 plus rendered validation.
+
+### D — baseline and blockers
+
+The main SHA above has a successful exact-SHA Godot 4.7 workflow. The documentation update below will create a new main SHA; its exact-SHA CI must be checked separately. The connected GitHub tool inventory still exposes no genuine branch-delete operation and no branch-protection/ruleset write operation. No deletion was simulated with ref updates. Branch protection is not claimed enabled.
+
+A–D remain incomplete: behind-only candidates still need exhaustive live-reference checks and genuine deletion capability; diverged branches still need complete dispositions; PR #213 remains unresolved; #214 awaits actual Acer Aspire One A0756 measurements; #150/#152 remain parked; main protection remains unavailable through the connected tools.
