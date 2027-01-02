@@ -2549,3 +2549,42 @@ Live PR fetch still reports #213 open and draft, `mergeable=false`, head `c336f7
 The main SHA above has a successful exact-SHA Godot 4.7 workflow. The documentation update below will create a new main SHA; its exact-SHA CI must be checked separately. The connected GitHub tool inventory still exposes no genuine branch-delete operation and no branch-protection/ruleset write operation. No deletion was simulated with ref updates. Branch protection is not claimed enabled.
 
 A–D remain incomplete: behind-only candidates still need exhaustive live-reference checks and genuine deletion capability; diverged branches still need complete dispositions; PR #213 remains unresolved; #214 awaits actual Acer Aspire One A0756 measurements; #150/#152 remain parked; main protection remains unavailable through the connected tools.
+
+
+## Autonomous cleanup refresh — 2027-01-02 (live main and PR #213 reconciliation gate)
+
+**Live main SHA:** `ce276926d2e30ca3c146a3f1a6851b251637928c`, refreshed from the live `refs/heads/main` endpoint. The branch record explicitly reports `protected: false`. Exact-main push workflow lookup returned Godot CI run [#53070341592](https://github.com/shimleabyte/hold-the-keep/actions/runs/53070341592), completed successfully on this exact SHA.
+
+**Live branch inventory:** 168 refs across the two refreshed pages (100 + 68). This replaces the earlier 168-ref count as a current timestamped observation; it does not imply any branch was deleted.
+
+### B/C — PR #213 refreshed comparison and patch review
+
+Live PR #213 remains open and draft, with head `c336f7923e9b522898bd778f311c0382bf68d4d2`, 57 commits, 12 changed files, and `mergeable: false`. A fresh compare of current main `ce276926d2e30ca3c146a3f1a6851b251637928c` against that head returns **57 ahead / 98 behind**, status `diverged`, merge base `d6a54036f7d7587c6e4cbd7188a620a6f9bc9d19`.
+
+The 12-file changed set is:
+- `.github/workflows/fx-readability-qa.yml`
+- `.github/workflows/godot-ci.yml`
+- `scripts/behaviors/enemies/enemy_combat_lifecycle.gd`
+- `scripts/behaviors/siege_engine_behavior.gd`
+- `scripts/entities/building.gd`
+- `scripts/entities/combat_visual_feedback.gd`
+- `scripts/entities/fx_layer.gd`
+- `tests/combat_visual_feedback.gd`
+- `tests/fx_layer.gd`
+- `tests/shot_fx_readability.gd`
+- `tests/siege_engine_behavior.gd`
+- `tools/run_tests.sh`
+
+The exact PR patch was fetched and inspected. It adds deterministic isolated FX randomness, directional effects and structural debris, expands combat feedback and siege regressions, adds rendered FX QA, and changes the Godot CI matrix. The shared damage-path overlap documented in earlier reviews remains substantive: the branch changes the siege impact calls and `Building.take_damage()` while #212 introduced `take_damage_from()` and directional fracture behavior. The combined implementation must preserve one damage application, derive source direction in `take_damage_from()`, pass direction through the directional-debris overload, keep the fallback for other target types, and retain both visual regression assertions. No combined patch has been authored or validated against current main, so no merge is safe.
+
+Three reviews remain COMMENTED, not approvals. Historical exact-head runs #44462439033 (Godot CI), #44462438998 (Campaign Simulation QA), #44462439056 (Pixel FX Readability QA), and #44462439075 (Building Visual QA) are successful on the PR head, but they do not validate the combined current-main integration. Disposition remains **retain / reconcile**, not integrate or delete-candidate.
+
+### Current open PR and protection observations
+
+The live open-PR collection still returns #214, #213, #152 and #150. #214 remains open and must stay draft until actual Acer Aspire One A0756 measurements are attached; its PR description explicitly says CI cannot establish target-device performance. #150 and #152 remain parked because Android is deferred. #212 and #210 remain closed/merged as already recorded.
+
+Rulesets GET returned an empty array. Main branch metadata explicitly reports protection disabled. The connected GitHub tool inventory still exposes no genuine branch-delete action and no branch-protection/ruleset write operation; generic GitHub fetch is GET-only. No branch deletion, force-update, PR merge or PR closure was attempted.
+
+`worklist.md` still points to `docs/REPOSITORY_CLEANUP_CHECKPOINT.md`.
+
+**A–D remain incomplete.** The 43 behind-only candidate reconciliation is still not exhaustive and ancestry confirmation is not deletion approval; full live-reference verification and genuine deletion remain blocked. The complete diverged-branch audit remains outstanding. #213 remains unreconciled and unmergeable. #214 hardware evidence is absent. Android #150/#152 remain parked. Main protection remains disabled and cannot be written through the exposed tool surface. Stage E remains locked.
